@@ -450,7 +450,8 @@ a screenshot or recording for UI changes.)
 ## Verification of AI-assisted work, specifically
 (What extra scrutiny applies before Claude-generated code or
 Claude-extracted specs are trusted — a second independent pass, a
-subagent audit.)
+subagent audit, optionally a cross-model check — see
+docs/Cross-Model-Verification.md.)
 
 ## Owned by
 QA/Verification (or: the founder/lead, wearing this hat). Reviewed
@@ -522,7 +523,7 @@ Before any change is considered complete, confirm:
 
 Several well-resourced, independent efforts have converged on "write the spec first, verify against it, don't let the agent freelance" within about a year of each other — GitHub's Spec Kit, OpenSpec, BMAD-METHOD, AWS's Kiro, and others. That convergence is real evidence the underlying idea is sound. It is not evidence that any one of them is the settled answer yet: each is under two years old, several under one, and each has made a specific, opinionated bet — Spec Kit means adopting its command set and file layout, BMAD means adopting its 12-agent persona roster, OpenSpec means adopting its fixed state machine, Kiro means adopting its entire IDE. None of them, as of this writing, has an answer for federated ownership by function, or for a build simulating multiple squads under one shared governance model, or for a personal or small-team builder who needs the discipline of six independent functions without the payroll of six people.
 
-That's the specific gap this process fills. The Charter and its six standards files are the source of truth — everything under `.claude/` is a translation layer underneath, never the thing itself. This version commits specifically to Claude Code rather than staying tool-agnostic across multiple assistants, which is a deliberate trade: less abstraction to maintain, in exchange for going deep on one tool instead of shallow across several. If a future need for a second tool ever arises, the Charter and standards files remain the portable, durable layer; only the `.claude/` translation would need a sibling.
+That's the specific gap this process fills. The Charter and its six standards files are the source of truth — everything under `.claude/` is a translation layer underneath, never the thing itself. This repository's *tooling* commits specifically to Claude Code — the commands, subagents, and `CLAUDE.md` root pointer are Claude Code's own mechanisms — but the *process* does not. Independently-built implementations of this same six-signature discipline already exist against other tooling (a GitHub Copilot-based version, using Copilot's own custom-agent configuration, is one), and nothing about the Charter, the standards files, or the Definition of Done depends on which vendor's agent is reading them. Going deep on one tool's translation layer here is a deliberate trade against maintaining several shallow ones at once — not a claim that the discipline itself is Claude-exclusive. A team adopting this process on a different tool should port the Charter and standards files as-is and rebuild only the `.claude/` translation layer as that tool's own equivalent (custom commands, custom agents, prompt files — whatever the tool calls it).
 
 ---
 
@@ -535,6 +536,7 @@ That's the specific gap this process fills. The Charter and its six standards fi
 5. Confirm the Definition of Done is assembled from all six signatures before Phase 1 starts.
 6. Whenever this process is extended — a new build type beyond web/mobile, a new standing default — write down the addition the same way this document does, so the next build starts from the update instead of rediscovering it independently.
 7. Before a governance body, CISO, or examiner review, also read `docs/Regulatory-Assessment.md` — not required to run a build, but the artifact that document is written for.
+8. Optionally, once a build's Definition of Done needs to hold up to outside scrutiny, set up cross-model verification (`scripts/cross-model-verify.sh`, `docs/Cross-Model-Verification.md`) — a reinforcement of the QA/Verification signature's independence, not a requirement for any build.
 
 ---
 

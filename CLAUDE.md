@@ -17,7 +17,7 @@ Never implement more than one capability, screen, or endpoint in a single pass w
 ## Commands available
 
 - `/spec-check` — read the spec before writing code for a named capability
-- `/dod-check` — walk the Definition of Done, evidence not assertion
+- `/dod-check` — walk the Definition of Done, evidence not assertion (optionally reinforced with cross-model verification — see `docs/Cross-Model-Verification.md`)
 - `/new-capability` — scaffold a brand-new capability consistently
 - `/adr` — record an architecture decision when one is made
 - `/build-capability` — build one screen/endpoint/flow per pass, matched against its wireframe
