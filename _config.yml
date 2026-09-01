@@ -1,0 +1,24 @@
+theme: jekyll-theme-cayman
+title: Charter-Driven Development
+description: >-
+  A spec-driven governance framework for AI-assisted builds with Claude Code,
+  solo or team. Six independent signatures sign off before anything's "done" —
+  evidence required, never self-reported.
+
+show_downloads: false
+markdown: kramdown
+
+# Keep the Pages build to the site content only — the framework's actual
+# spec templates, runbooks, and scripts stay readable on GitHub itself.
+exclude:
+  - specs/
+  - runbooks/
+  - scripts/
+  - docs/
+  - .claude/
+  - CLAUDE.md
+  - GITHUB-DESCRIPTION.md
+  - QUICKSTART.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
