@@ -2,7 +2,7 @@ theme: jekyll-theme-cayman
 title: Charter-Driven Development
 description: >-
   A spec-driven governance framework for AI-assisted builds with Claude Code,
-  solo or team. Six independent signatures sign off before anything's "done" —
+  solo or team. Eight independent functions sign off before anything's "done" —
   evidence required, never self-reported.
 
 show_downloads: false

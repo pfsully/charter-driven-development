@@ -14,7 +14,7 @@ This is a personal framework — Charter-Driven Development — not a specific e
 | Governance, control, risk, audit | Executive Summary + Part 1 |
 | Running the build day to day, solo or with others | Part 2 |
 | The actual folders, files, and tooling to create | Part 3 |
-| Filling in the six standards files for a new system | Part 4 |
+| Filling in the eight standards files for a new system | Part 4 |
 | Why this isn't just "adopt GitHub Spec Kit" | Part 5 |
 | Regulatory/compliance alignment and audit posture, for a governance body or CISO sign-off | A separate document — `docs/Regulatory-Assessment.md` — kept out of this file so a build session doesn't have to load it |
 | Deciding how much process to adopt right now — a legacy system, a small BRD-driven build, or a full squad-simulated program | Adoption Tiers: Lite and Full (below, before Part 0) |
@@ -29,9 +29,9 @@ Three guarantees this process is built to hold:
 
 - **Nothing changes unread.** Every standard lives in a file, owned by a named function, version-controlled like code.
 - **The audit trail is the commit history**, not a status deck or a wiki page that can quietly drift out of sync.
-- **"Done" is an evidence requirement, not a self-report.** The Definition of Done is assembled from one concrete, checkable item contributed by each of six owning functions — never one function's opinion, and never Claude's own assertion that something "works."
+- **"Done" is an evidence requirement, not a self-report.** The Definition of Done is assembled from one concrete, checkable item contributed by each of eight owning functions — never one function's opinion, and never Claude's own assertion that something "works."
 
-What this is explicitly not: a mandate to replace judgment with AI, or a claim that a solo builder needs to actually be six people. It's the opposite — a way for one person (or a small handful) to get the discipline of six independent functions checking each other's work, without needing to actually hire six people to get it.
+What this is explicitly not: a mandate to replace judgment with AI, or a claim that a solo builder needs to actually be eight people. It's the opposite — a way for one person (or a small handful) to get the discipline of eight independent functions checking each other's work, without needing to actually hire eight people to get it.
 
 ---
 
@@ -39,17 +39,17 @@ What this is explicitly not: a mandate to replace judgment with AI, or a claim t
 
 Most teams should not start with the full squad-simulated, phase-sequenced, wireframe-gated, subagent-verified version of this process described in Parts 1 through 4. That version earns its ceremony on a program big enough to need it. A single small system, a legacy modernization, or a first attempt at AI-assisted spec-driven development earns something smaller: the same spine — a Charter, standards files, a spec-check habit, a Definition of Done — with the squad/phase/wireframe/subagent machinery left off until the build actually needs it.
 
-**Lite and Full are not two products.** They're the same six-signature spine at two different amounts of ceremony on top. A build never has to choose one forever, and moving from Lite to Full is a sequence of small, named additions (below), not a rewrite.
+**Lite and Full are not two products.** They're the same eight-function spine at two different amounts of ceremony on top. A build never has to choose one forever, and moving from Lite to Full is a sequence of small, named additions (below), not a rewrite.
 
 | Dimension | Lite | Full (Parts 1–4) |
 |---|---|---|
 | **Charter** | Non-negotiables only — the short list of absolute rules — in one page | Non-negotiables plus, where applicable, `legal-disclaimers-and-consent.md` and a full data-classification scheme |
-| **Standards files** | All six (plus `ai-model-standards.md` if a trained model is in scope) exist, but each is a few sentences — enough to be real, not enough to be exhaustive | Full skeletons per Part 4, fleshed out in detail |
+| **Standards files** | All eight (plus `ai-model-standards.md` if a trained model is in scope) exist, but each is a few sentences — enough to be real, not enough to be exhaustive | Full skeletons per Part 4, fleshed out in detail |
 | **spec-check** | Informal: read the relevant standards file(s) before touching that area of code. No command, no path-scoping | `/spec-check` command, path-scoped per squad, backed by `.claude/instructions/` or equivalent |
 | **Definition of Done** | A short checklist — architecture, security, business accuracy, engineering pattern, one piece of evidence — in one shared file | Full `definition-of-done.md`: one concrete, checkable item per signature, every time |
-| **Squads** | None — one undivided capability list, one person or team doing all six hats without formally naming them as separate "hats" | Simulated squads (Part 2), each with its own capability spec and gap log |
+| **Squads** | None — one undivided capability list, one person or team doing all eight hats without formally naming them as separate "hats" | Simulated squads (Part 2), each with its own capability spec and gap log |
 | **Phase sequencing** | None, or ad hoc — build in the order that makes obvious sense | MVP-style phases with explicit in-scope/out-of-scope, a Definition of Done, and a demo script per phase |
-| **Wireframes** | Optional, lightweight — a short description of a screen is enough | Mandatory spec artifact (Part 4, 3b) — a screen isn't built until its wireframe exists |
+| **Wireframes** | Optional, lightweight — a short description of a screen is enough | Mandatory spec artifact (Part 4, UX) — a screen isn't built until its wireframe exists |
 | **Subagents** | None, or just `spec-reviewer` | `spec-reviewer` plus `privacy-auditor` and `architecture-reviewer` |
 | **Gap log** | One shared list for the whole build | One gap log per simulated squad |
 
@@ -60,9 +60,9 @@ Most teams should not start with the full squad-simulated, phase-sequenced, wire
 The user of this process may be starting from nothing, but more often is starting from something that already exists. Two Lite entry points cover the common real cases:
 
 1. **Derived-spec Lite — modernizing an existing legacy system.** There's no plain-language system description to intake, because the system already exists and already encodes its own rules, whether documented or not. Read the legacy system directly — its code, its config, whatever documentation survives — and derive the Charter's non-negotiables and each standards file's content from what the system *actually* enforces today, not from what it should ideally do. This is reverse engineering, not aspiration: if the legacy system silently allows something the new Charter shouldn't, name that as an explicit non-negotiable to fix, not an implicit assumption it's already handled. Once the derived spec exists, `spec-check` and the Lite DoD govern *new* changes going forward — this doesn't require retroactively re-certifying the entire legacy system in one pass before any change can be made.
-2. **Requirements-derived Lite — a small build from existing BRDs and data-mapping docs.** There's no legacy system, but there's also no need for Part 0's full ground-up capability-inventory exercise, because the business has already written requirements documents and data-mapping/ETL documentation. Map those directly onto the six standards files and a simple, flat capability list instead of re-deriving them from a founder interview — a BRD's "business rules" section becomes `business-capability-standards.md`'s domain rigor, a data-mapping doc becomes the seed of `ea-standards.md`'s canonical data models and `security-standards.md`'s data classification, and so on. Skip Part 0's squad-simulation and phase-sequencing steps entirely; a Lite build doesn't need them yet.
+2. **Requirements-derived Lite — a small build from existing BRDs and data-mapping docs.** There's no legacy system, but there's also no need for Part 0's full ground-up capability-inventory exercise, because the business has already written requirements documents and data-mapping/ETL documentation. Map those directly onto the eight standards files and a simple, flat capability list instead of re-deriving them from a founder interview — a BRD's "business rules" section becomes `business-capability-standards.md`'s domain rigor, a data-mapping doc becomes the seed of `ea-standards.md`'s canonical data models and `security-standards.md`'s data classification, and so on. Skip Part 0's squad-simulation and phase-sequencing steps entirely; a Lite build doesn't need them yet.
 
-Both entry points still produce all six standards files, a Charter, and a Definition of Done — they just get there by deriving from existing material instead of by intake-and-inventory, and they stay Lite until something below justifies growing.
+Both entry points still produce all eight standards files, a Charter, and a Definition of Done — they just get there by deriving from existing material instead of by intake-and-inventory, and they stay Lite until something below justifies growing.
 
 ### When to graduate from Lite to Full
 
@@ -70,10 +70,10 @@ Watch for these, and add the corresponding piece of Full — one piece at a time
 
 1. **More than one person or Claude session is touching the codebase concurrently.** Scope-bleed stops being a theoretical risk. Add squad simulation (Part 2) first — even before phases or wireframes.
 2. **The capability list has grown past a handful, and the dependencies between them aren't obvious anymore.** Add phase sequencing (Part 2's method) so work is ordered by real dependency instead of by whoever's picking up the next task.
-3. **Real screens are being built and UX has become load-bearing.** Make wireframes a hard gate (Part 4, 3b) instead of an optional description — this is usually the first piece of Full a Lite build needs.
+3. **Real screens are being built and UX has become load-bearing.** Make wireframes a hard gate (Part 4, UX) instead of an optional description — this is usually the first piece of Full a Lite build needs.
 4. **Personal data, a new third-party integration, or a trained model enters scope.** Add the `privacy-auditor` and `architecture-reviewer` subagents; `ai-model-standards.md` was always tier-independent, but Full's subagent discipline is what actually exercises it.
 5. **The system needs to be defensible to a real audit, examiner, or governance review.** A shared Lite gap log and an informal spec-check habit are unlikely to hold up the way per-squad gap logs and a full, evidenced Definition of Done do — see `docs/Regulatory-Assessment.md` for what that bar actually looks like.
-6. **The team itself grows past one person wearing every hat.** This is the point Full's whole premise — real, separate, independently-owned signatures — starts mattering the way it does for a program with real squads.
+6. **The team itself grows past one person wearing every hat.** This is the point Full's whole premise — real, separate, independently-owned functions — starts mattering the way it does for a program with real squads.
 
 Add these one at a time, in whatever order the triggers above actually fire, not all at once because Full "seems more thorough." A Lite build that's holding up fine doesn't need to graduate just because Full exists — some systems should stay Lite indefinitely, and that's a legitimate, permanent operating mode, not a waiting room.
 
@@ -83,7 +83,7 @@ Add these one at a time, in whatever order the triggers above actually fire, not
 
 Everything below assumes a Full build. For a Lite build, use the two entry points above instead of steps 1 and 4–6 below, and skip straight to a minimal Charter, minimal standards files, and the Lite Definition of Done — then return to this sequence, one numbered step at a time, as the graduation triggers above actually fire.
 
-This is the operational sequence: start from a plain-language description of a new system and end with a full, buildable spec — every folder in Part 3 populated, every one of the six standards files in Part 4 filled in, and a phased build runbook ready to execute. Follow it in order. Don't skip to writing code.
+This is the operational sequence: start from a plain-language description of a new system and end with a full, buildable spec — every folder in Part 3 populated, every one of the eight standards files in Part 4 filled in, and a phased build runbook ready to execute. Follow it in order. Don't skip to writing code.
 
 1. **Intake.** Get a description of the system in the founder's own words — what it does, who uses it, what data it touches, any constraint that's already fixed (a platform choice, a compliance requirement, a "must never do X"). Don't fill gaps by inventing plausible-sounding requirements — ask, or flag it as an open question in the Charter's non-negotiables section.
 2. **Classify the build.** Web, mobile, or both? Answer from Part 3.3 (web) / 3.4 (mobile) which standing default stack applies, or whether this is the first build of its kind and a new standing default needs to be recorded.
@@ -91,11 +91,11 @@ This is the operational sequence: start from a plain-language description of a n
 4. **Inventory the capabilities.** List every distinct thing the business/product does, or will do, at the level of granularity in Part 4 §3 (Business/Product) — not features, capabilities. This becomes `specs/01-Business-Capabilities/business-capabilities.md`'s outline.
 5. **Simulate the squads.** Group the capability inventory into logical squads — by domain, not by headcount. A one-person build still gets this step: each simulated squad is a distinct "hat" the builder wears, with its own capability spec and its own gap log, and the same discipline about not silently reaching into another squad's territory applies to yourself as it would to a second team. See Part 2.
 6. **Sequence into phases.** Order the simulated squads' work by real dependency, not by preference, into MVP-style phases — each phase gets its own `MVP-N-<Name>-Build-Guide.md` with an explicit in-scope list, an explicit out-of-scope list, a Definition of Done, and a demo script that proves it. See Part 2's phase-sequencing method.
-7. **Write the full spec tree.** For each phase/squad, write `specs/00` through `specs/06` (Part 3.1), plus `specs/07-Feature-Specs/` for anything that cuts across more than one squad. Use Part 4's skeletons for the six standards files — don't leave any of the six unfilled, even in skeleton form.
+7. **Write the full spec tree.** For each phase/squad, write `specs/00` through `specs/06` (Part 3.1), plus `specs/07-Feature-Specs/` for anything that cuts across more than one squad. Use Part 4's skeletons for the eight standards files — don't leave any of the eight unfilled, even in skeleton form.
 8. **Scaffold the tooling.** Create `CLAUDE.md` and `.claude/{commands,agents}` (Part 3.1). That's the whole tooling layer — no second-tool translation layer to maintain.
 9. **Write the Build-Procedure files.** One `specs/Build-Procedure-<Squad>.md` per simulated squad from step 5, in the style of Part 2.
 10. **Write the phased build runbook.** `Build-Runbook.md` — Phase 0 (orientation, read the spec, no code) through however many phases the sequencing in step 6 requires, each ending in a Definition-of-Done checkpoint before the next phase starts. This is the file a Claude Code session actually executes against, session after session.
-11. **Confirm all six signatures are addressable.** Before Phase 1 starts, confirm `specs/06-Definition-of-Done/definition-of-done.md` has one concrete, checkable item sourced from each of the six standards files in Part 4 — not five, not a merged seventh opinion.
+11. **Confirm all eight functions are addressable.** Before Phase 1 starts, confirm `specs/06-Definition-of-Done/definition-of-done.md` has one concrete, checkable item sourced from each of the eight standards files in Part 4 — not seven, not a merged ninth opinion.
 12. **Only then start Phase 0.**
 
 If a new capability or a scope change shows up mid-build, don't freehand it — re-enter this sequence at step 4 for just that capability: inventory it, assign it to a squad (existing or new), and propose the spec addition before writing any code against it.
@@ -104,33 +104,35 @@ If a new capability or a scope change shows up mid-build, don't freehand it — 
 
 ## Part 1 — Governance & Control
 
-### The six signatures
+### The eight functions
 
-"Done" means six functions have each independently confirmed their concern is satisfied — never fewer, never merged into one person's general impression:
+"Done" means eight functions have each independently confirmed their concern is satisfied — never fewer, never merged into one person's general impression. The first governs the other seven — a deliberate asymmetry, not a promotion to override their domains (see below).
 
-| # | Signature | Owns | Standards file |
+| # | Function | Owns | Standards file |
 |---|---|---|---|
-| 1 | Enterprise Architecture | Canonical data models, integration contracts, non-negotiable architecture rules | `ea-standards.md` |
-| 2 | Security | Identity/access, data classification, audit requirements, compliance/framework mapping | `security-standards.md` |
-| 3 | Business/Product | Capability inventory, domain rigor, acceptance framing | `business-capability-standards.md` |
-| 4 | Business/Product (UX) | Personas, journeys, accessibility, screen-level resilience — additive once real screens exist | `ux-standards.md` |
-| 5 | QA/Verification | Acceptance criteria format, required evidence, scrutiny of AI-assisted work specifically | `qa-verification-standards.md` |
+| 1 | Enterprise Architecture & Governance | Canonical data models, integration contracts, non-negotiable architecture rules — governs the other seven; convenes any root-level Charter change | `ea-standards.md` |
+| 2 | Strategy & Executive Intent | Business strategy, market position, executive sponsorship — why the business is doing this at all | `strategy-standards.md` |
+| 3 | Business/Product | Capability inventory, domain rigor, acceptance framing — what a specific capability has to do | `business-capability-standards.md` |
+| 4 | UX | Personas, journeys, accessibility, screen-level resilience — additive once real screens exist | `ux-standards.md` |
+| 5 | Security | Identity/access, data classification, audit requirements, compliance/framework mapping | `security-standards.md` |
 | 6 | Development/Engineering | Required patterns, non-functional requirements, the standing technology default | `dev-standards.md` |
+| 7 | QA/Verification | Acceptance criteria format, required evidence, scrutiny of AI-assisted work specifically | `qa-verification-standards.md` |
+| 8 | Infrastructure & Cloud Operations | Deployment, scaling, uptime/reliability, and the cost ceiling a build has to hold itself to | `infra-ops-standards.md` |
 
-**A solo build still gets all six.** One person holds all six hats, but each hat gets its own explicit pass and its own line in the Definition of Done — "security signed off" means a real, separate check against `security-standards.md` happened, not that the same mental pass that wrote the code also silently counted as reviewing it. This is the single most important discipline for a single-founder build: the six-signature structure is what stops "I built it, therefore it's secure/architecturally sound/UX-complete" from becoming true by assertion.
+**A solo build still gets all eight.** One person holds all eight hats, but each hat gets its own explicit pass and its own line in the Definition of Done — "security signed off" means a real, separate check against `security-standards.md` happened, not that the same mental pass that wrote the code also silently counted as reviewing it. This is the single most important discipline for a single-founder build: the eight-function structure is what stops "I built it, therefore it's secure/architecturally sound/UX-complete" from becoming true by assertion.
 
-Two build-specific agents, plus one additive standards file, are **specializations of existing signatures, not a seventh**:
+Two build-specific agents, plus one additive standards file, are **specializations of existing functions, not a ninth**:
 - A **privacy-auditor** agent (invoked on any diff touching persistence, sync, networking, or a new integration) is Security's signature, operationalized for builds with real personal data.
 - An **architecture-reviewer** agent (invoked when a change introduces a new resource, service, or data flow) is Enterprise Architecture's signature, operationalized the same way.
 - **`ai-model-standards.md`** (Part 4, additive — only when a capability ships a trained or fine-tuned model) is a joint specialization of Enterprise Architecture's and Security's signatures, the same framing as the two agents above.
 
-Naming them separately in tooling is fine and often clearer; don't let that tempt you into treating them as extra, optional signatures beyond the six.
+Naming them separately in tooling is fine and often clearer; don't let that tempt you into treating them as extra, optional functions beyond the eight.
 
 ### Control guarantees
 
 - **Non-negotiables are named, not implied** — stated once in the Charter's opening section, the first thing Claude reads before writing code.
 - **The audit trail is the commit history.** No separate governance doc that can quietly drift from what's actually built.
-- **Root-level changes require every signature's sign-off.** A single squad updating its own capability spec is fast and routine, no ceremony required. Changing the Charter itself, the standing technology default, or the cross-squad change-control rule is a charter amendment — recorded with a one-line rationale, signed off (even if that's one person confirming it against all six files in turn) before it takes effect.
+- **Root-level changes require every signature's sign-off.** A single squad updating its own capability spec is fast and routine, no ceremony required. Changing the Charter itself, the standing technology default, or the cross-squad change-control rule is a charter amendment — recorded with a one-line rationale, signed off (even if that's one person confirming it against all eight files in turn) before it takes effect.
 - **Compliance mapping is explicit.** Every security control maps to a named external framework the system is actually held to — not asserted as "best practice."
 
 ---
@@ -139,7 +141,7 @@ Naming them separately in tooling is fine and often clearer; don't let that temp
 
 ### Two ownership axes
 
-The six signatures are owned **by function** and apply **horizontally** — Security's rules about data classification apply to every squad equally, never re-derived per squad. What scales past one team is a second, **vertical** axis: ownership **by squad/capability**, so each squad (real or simulated) moves independently without silently reaching into another's territory.
+The eight functions are owned **by function** and apply **horizontally** — Security's rules about data classification apply to every squad equally, never re-derived per squad. What scales past one team is a second, **vertical** axis: ownership **by squad/capability**, so each squad (real or simulated) moves independently without silently reaching into another's territory.
 
 ### The pattern, real or simulated
 
@@ -192,13 +194,15 @@ Never implement more than one screen, endpoint, or capability in a single Claude
       charter.md
       legal-disclaimers-and-consent.md      <- include whenever regulated/health/financial data is in scope
       standards/
-        ea-standards.md
-        security-standards.md
+        ea-standards.md                      <- governs the other seven
+        strategy-standards.md
         business-capability-standards.md
         ux-standards.md                      <- additive, once real screens exist
-        ai-model-standards.md                <- additive, once a trained/fine-tuned model is in scope
-        qa-verification-standards.md
+        security-standards.md
         dev-standards.md
+        qa-verification-standards.md
+        infra-ops-standards.md
+        ai-model-standards.md                <- additive, once a trained/fine-tuned model is in scope; joint EA+Security, not a ninth
     01-Business-Capabilities/
       business-capabilities.md
     02-Product-Architecture/
@@ -253,11 +257,13 @@ For an iOS build specifically, the standing default this process carries forward
 
 ---
 
-## Part 4 — The Six Signatures, Concretely
+## Part 4 — The Eight Functions, Concretely
 
 Each file: purpose, skeleton, ownership/cadence. Fill in the bracketed parts for the system at hand; don't leave a file unfilled just because a build is small.
 
-### 1. Enterprise Architecture — `ea-standards.md`
+### 1. Enterprise Architecture & Governance — `ea-standards.md`
+
+Governs the other seven: convenes any root-level Charter change and holds the standing plan the other seven's routine work operates against. That's not authority to override another function's own domain — Security still owns security, Product still owns product — it's accountability for the coherence of the whole system across all seven other domains.
 
 ```markdown
 # Enterprise Architecture Standards
@@ -275,41 +281,37 @@ required interfaces, versioning, deprecation policy.)
 one shared service/transition layer.")
 
 ## Owned by
-Enterprise Architecture (or: the founder/lead, wearing this hat).
-Reviewed every [cadence]. Amendments require this signature plus
-notice to the other five.
+Enterprise Architecture & Governance (or: the founder/lead, wearing
+this hat). Reviewed every [cadence]. Amendments require this
+function's sign-off plus notice to the other seven.
 ```
 
-### 2. Security — `security-standards.md`
+### 2. Strategy & Executive Intent — `strategy-standards.md`
+
+Owns something upstream of Product: *why* the business is doing this project at all, what competitive position it's meant to serve, and what an executive sponsor actually meant when they greenlit it. A capability can satisfy every other function's standards file and still fail this one if it's quietly drifted from the strategic intent that justified building it in the first place.
 
 ```markdown
-# Security Standards
+# Strategy & Executive Intent Standards
 
-## Data classification
-(Every category of data this system touches, and exactly what's
-allowed to happen to each category — required for any system handling
-personal, health, or financial data. See Part 3.3's A/B/C/D pattern
-for a starting scheme.)
+## Business strategy and market position
+(Why this system exists from the business's point of view — the
+competitive position it's meant to serve, not the feature list.)
 
-## Identity and access
-(Auth mechanism — accounts, device attestation, or both — and exactly
-what each role/device is scoped to see or do.)
+## Executive sponsorship and intent
+(What the executive sponsor actually meant when this was greenlit —
+captured as a real, checkable artifact, not left to survive only in a
+kickoff meeting nobody wrote down.)
 
-## Audit and logging requirements
-(What has to be logged, in what format, for how long — and, just as
-important for a privacy-sensitive system, what must never be logged.)
-
-## Framework mapping
-(How these controls map to the external frameworks this system is
-actually held to. See the companion `docs/Regulatory-Assessment.md`
-for the standing mapping this process carries forward, and update it
-here with the system-specific citation — not a restatement of that
-document.)
+## Drift detection
+(How this file is checked against what's actually being built, so a
+capability that satisfies every other standards file perfectly but has
+quietly drifted from why it was funded gets caught here, not months
+later.)
 
 ## Owned by
-Security (or: the founder/lead, wearing this hat). Reviewed every
-[cadence]. Any change to data classification, identity, or access
-scoping requires this signature before merge, no exceptions.
+Strategy / Executive sponsor (or: the founder/lead, wearing this hat).
+Reviewed every [cadence], and any time a capability's actual behavior
+is compared against this file's stated intent.
 ```
 
 ### 3. Business/Product — `business-capability-standards.md`
@@ -335,7 +337,7 @@ every [cadence], and any time a real gap is found between documented
 and actual behavior.
 ```
 
-### 3b. Business/Product (UX) — `ux-standards.md` (additive)
+### 4. UX — `ux-standards.md` (additive)
 
 ```markdown
 # UX Standards
@@ -378,12 +380,133 @@ What's not acceptable is a screen being built with no wireframe at all,
 or a wireframe that only shows the happy-path state.
 
 ## Owned by
-Business/Product (UX). Reviewed every [cadence], and before the first
-screen of any new capability is built. Additive: a build with no real
-screens yet doesn't need this file.
+UX (or: the founder/lead, wearing this hat). Reviewed every [cadence],
+and before the first screen of any new capability is built. Additive:
+a build with no real screens yet doesn't need this file.
 ```
 
-### 3c. AI / ML Model Governance — `ai-model-standards.md` (additive)
+### 5. Security — `security-standards.md`
+
+```markdown
+# Security Standards
+
+## Data classification
+(Every category of data this system touches, and exactly what's
+allowed to happen to each category — required for any system handling
+personal, health, or financial data. See Part 3.3's A/B/C/D pattern
+for a starting scheme.)
+
+## Identity and access
+(Auth mechanism — accounts, device attestation, or both — and exactly
+what each role/device is scoped to see or do.)
+
+## Audit and logging requirements
+(What has to be logged, in what format, for how long — and, just as
+important for a privacy-sensitive system, what must never be logged.)
+
+## Framework mapping
+(How these controls map to the external frameworks this system is
+actually held to. See the companion `docs/Regulatory-Assessment.md`
+for the standing mapping this process carries forward, and update it
+here with the system-specific citation — not a restatement of that
+document.)
+
+## Owned by
+Security (or: the founder/lead, wearing this hat). Reviewed every
+[cadence]. Any change to data classification, identity, or access
+scoping requires this function's sign-off before merge, no exceptions.
+```
+
+### 6. Development/Engineering — `dev-standards.md`
+
+```markdown
+# Development / Engineering Standards
+
+## Required patterns
+(e.g., all state transitions go through one shared function; no
+direct writes that bypass it.)
+
+## Non-functional requirements
+(Performance, scalability, and error-handling expectations that apply
+regardless of which capability is being built.)
+
+## AI-assisted development practices
+(How the builder directs Claude, what output must be reviewed
+before merge, and what "reviewed" actually means.)
+
+## Standing technology defaults
+(The named default stack(s) for new builds of this platform type —
+see Part 3.2/3.3. Changing this section is a charter amendment,
+not a per-project choice.)
+
+## Owned by
+Development/Engineering (or: the founder/lead, wearing this hat).
+Reviewed every [cadence]. This is the file kept current as part of
+the technical lead's role, operationalized through the tooling in
+Part 3.
+```
+
+### 7. QA/Verification — `qa-verification-standards.md`
+
+```markdown
+# QA / Verification Standards
+
+## Acceptance criteria format
+(How acceptance criteria are written so they're checkable — ideally
+by an automated or AI-assisted process, not just eyeballed.)
+
+## Required evidence per change
+(e.g., a before/after data diff for migrations, a passing test suite,
+a screenshot or recording for UI changes.)
+
+## Verification of AI-assisted work, specifically
+(What extra scrutiny applies before Claude-generated code or
+Claude-extracted specs are trusted — a second independent pass, a
+subagent audit, optionally a cross-model check — see
+docs/Cross-Model-Verification.md.)
+
+## Owned by
+QA/Verification (or: the founder/lead, wearing this hat). Reviewed
+every [cadence]. Any change to what counts as "done" requires this
+function's sign-off, since the Definition of Done is built from this
+file.
+```
+
+### 8. Infrastructure & Cloud Operations — `infra-ops-standards.md`
+
+Engineering owns how the application code is built; it doesn't, on its own, own what the system costs to run, how it scales under real load, or its uptime commitment. This function makes the cost ceiling a real, named line — traded off explicitly against the performance and scale targets next to it — instead of a surprise discovered from a cloud bill after launch. It also owns the review of infrastructure-as-code (Terraform, Pulumi, or equivalent) on its own terms, not folded silently into Engineering's own pull requests.
+
+```markdown
+# Infrastructure & Cloud Operations Standards
+
+## Cost ceiling
+(The system's TCO target — "this should not cost more than $X/month" —
+as a real, named constraint, traded off explicitly against the
+performance and scale targets below, not discovered from a surprised
+cloud bill after launch.)
+
+## Deployment and scaling
+(How the system deploys, and how it scales under real load —
+horizontal/vertical, autoscaling triggers, capacity limits.)
+
+## Reliability and uptime
+(The uptime commitment this system is actually held to, and the
+SRE/on-call practices that back it.)
+
+## Infrastructure-as-code review
+(Infrastructure code — Terraform, Pulumi, or equivalent — is reviewed
+under this function specifically, not folded silently into
+Engineering's own pull requests as an implementation detail nobody
+with cost or capacity accountability ever looks at.)
+
+## Owned by
+Infrastructure / Cloud Operations (or: the founder/lead, wearing this
+hat). Reviewed every [cadence]. Any change to the cost ceiling,
+deployment topology, or uptime commitment requires this function's
+sign-off.
+```
+
+### AI / ML Model Governance — `ai-model-standards.md` (additive, tier-independent +1)
 
 ```markdown
 # AI / ML Model Standards
@@ -427,90 +550,41 @@ model actually does, what data it processes, audit rights, and
 concentration risk.)
 
 ## Owned by
-Jointly, Enterprise Architecture and Security — a specialization of
-both existing signatures, not a seventh. Additive: a build with no
-trained or fine-tuned model in scope doesn't need this file. The
-moment a capability includes one, this file is filled in before that
-capability ships, not retrofitted after.
+Jointly, Enterprise Architecture & Governance and Security — a
+specialization of both existing functions, not a ninth. Additive: a
+build with no trained or fine-tuned model in scope doesn't need this
+file. The moment a capability includes one, this file is filled in
+before that capability ships, not retrofitted after.
 ```
 
-### 4. QA/Verification — `qa-verification-standards.md`
-
-```markdown
-# QA / Verification Standards
-
-## Acceptance criteria format
-(How acceptance criteria are written so they're checkable — ideally
-by an automated or AI-assisted process, not just eyeballed.)
-
-## Required evidence per change
-(e.g., a before/after data diff for migrations, a passing test suite,
-a screenshot or recording for UI changes.)
-
-## Verification of AI-assisted work, specifically
-(What extra scrutiny applies before Claude-generated code or
-Claude-extracted specs are trusted — a second independent pass, a
-subagent audit, optionally a cross-model check — see
-docs/Cross-Model-Verification.md.)
-
-## Owned by
-QA/Verification (or: the founder/lead, wearing this hat). Reviewed
-every [cadence]. Any change to what counts as "done" requires this
-signature, since the Definition of Done is built from this file.
-```
-
-### 5. Development/Engineering — `dev-standards.md`
-
-```markdown
-# Development / Engineering Standards
-
-## Required patterns
-(e.g., all state transitions go through one shared function; no
-direct writes that bypass it.)
-
-## Non-functional requirements
-(Performance, scalability, and error-handling expectations that apply
-regardless of which capability is being built.)
-
-## AI-assisted development practices
-(How the builder directs Claude, what output must be reviewed
-before merge, and what "reviewed" actually means.)
-
-## Standing technology defaults
-(The named default stack(s) for new builds of this platform type —
-see Part 3.2/3.3. Changing this section is a charter amendment,
-not a per-project choice.)
-
-## Owned by
-Development/Engineering (or: the founder/lead, wearing this hat).
-Reviewed every [cadence]. This is the file kept current as part of
-the technical lead's role, operationalized through the tooling in
-Part 3.
-```
-
-### 6. Definition of Done — `definition-of-done.md`
+### Definition of Done — `definition-of-done.md`
 
 ```markdown
 # Definition of Done
 
 Before any change is considered complete, confirm:
 
-- [ ] Architecture: conforms to canonical data models and integration
-      contracts (ea-standards.md)
-- [ ] Security: required controls verified and logged, data
-      classification respected, mapped to the applicable framework
-      (security-standards.md)
+- [ ] Architecture & Governance: conforms to canonical data models and
+      integration contracts (ea-standards.md)
+- [ ] Strategy: matches the executive/strategic intent this capability
+      was funded for, no undetected drift (strategy-standards.md)
 - [ ] Business: matches the documented capability exactly, no
       undocumented behavior introduced (business-capability-standards.md)
 - [ ] UX (if real screens exist): matches persona/journey/resilience
       requirements (ux-standards.md)
+- [ ] Security: required controls verified and logged, data
+      classification respected, mapped to the applicable framework
+      (security-standards.md)
+- [ ] Engineering: follows required patterns and non-functional
+      requirements (dev-standards.md)
+- [ ] Verification: required evidence attached per
+      qa-verification-standards.md
+- [ ] Infrastructure & Cloud Operations: within the cost ceiling,
+      deployment/scaling and reliability commitments met
+      (infra-ops-standards.md)
 - [ ] AI/ML model governance (if a trained or fine-tuned model is in
       scope): model inventoried, risk tier assigned, and every
       applicable section of ai-model-standards.md complete
-- [ ] Verification: required evidence attached per
-      qa-verification-standards.md
-- [ ] Engineering: follows required patterns and non-functional
-      requirements (dev-standards.md)
 - [ ] The gap log reflects the current, real state — not the intended
       state
 - [ ] Squad boundary: every path touched belongs to this change's own
@@ -521,9 +595,9 @@ Before any change is considered complete, confirm:
 
 ## Part 5 — Where This Sits, and Why It's Not Just "Adopt a Packaged Tool"
 
-Several well-resourced, independent efforts have converged on "write the spec first, verify against it, don't let the agent freelance" within about a year of each other — GitHub's Spec Kit, OpenSpec, BMAD-METHOD, AWS's Kiro, and others. That convergence is real evidence the underlying idea is sound. It is not evidence that any one of them is the settled answer yet: each is under two years old, several under one, and each has made a specific, opinionated bet — Spec Kit means adopting its command set and file layout, BMAD means adopting its 12-agent persona roster, OpenSpec means adopting its fixed state machine, Kiro means adopting its entire IDE. None of them, as of this writing, has an answer for federated ownership by function, or for a build simulating multiple squads under one shared governance model, or for a personal or small-team builder who needs the discipline of six independent functions without the payroll of six people.
+Several well-resourced, independent efforts have converged on "write the spec first, verify against it, don't let the agent freelance" within about a year of each other — GitHub's Spec Kit, OpenSpec, BMAD-METHOD, AWS's Kiro, and others. That convergence is real evidence the underlying idea is sound. It is not evidence that any one of them is the settled answer yet: each is under two years old, several under one, and each has made a specific, opinionated bet — Spec Kit means adopting its command set and file layout, BMAD means adopting its 12-agent persona roster, OpenSpec means adopting its fixed state machine, Kiro means adopting its entire IDE. None of them, as of this writing, has an answer for federated ownership by function, or for a build simulating multiple squads under one shared governance model, or for a personal or small-team builder who needs the discipline of eight independent functions without the payroll of eight people.
 
-That's the specific gap this process fills. The Charter and its six standards files are the source of truth — everything under `.claude/` is a translation layer underneath, never the thing itself. This repository's *tooling* commits specifically to Claude Code — the commands, subagents, and `CLAUDE.md` root pointer are Claude Code's own mechanisms — but the *process* does not. Independently-built implementations of this same six-signature discipline already exist against other tooling (a GitHub Copilot-based version, using Copilot's own custom-agent configuration, is one), and nothing about the Charter, the standards files, or the Definition of Done depends on which vendor's agent is reading them. Going deep on one tool's translation layer here is a deliberate trade against maintaining several shallow ones at once — not a claim that the discipline itself is Claude-exclusive. A team adopting this process on a different tool should port the Charter and standards files as-is and rebuild only the `.claude/` translation layer as that tool's own equivalent (custom commands, custom agents, prompt files — whatever the tool calls it).
+That's the specific gap this process fills. The Charter and its eight standards files are the source of truth — everything under `.claude/` is a translation layer underneath, never the thing itself. This repository's *tooling* commits specifically to Claude Code — the commands, subagents, and `CLAUDE.md` root pointer are Claude Code's own mechanisms — but the *process* does not. Independently-built implementations of this same eight-function discipline already exist against other tooling (a GitHub Copilot-based version, using Copilot's own custom-agent configuration, is one), and nothing about the Charter, the standards files, or the Definition of Done depends on which vendor's agent is reading them. Going deep on one tool's translation layer here is a deliberate trade against maintaining several shallow ones at once — not a claim that the discipline itself is Claude-exclusive. A team adopting this process on a different tool should port the Charter and standards files as-is and rebuild only the `.claude/` translation layer as that tool's own equivalent (custom commands, custom agents, prompt files — whatever the tool calls it).
 
 ---
 
@@ -531,9 +605,9 @@ That's the specific gap this process fills. The Charter and its six standards fi
 
 1. Copy this repository's root files (`CLAUDE.md`, `.claude/commands/`, `.claude/agents/`, `specs/00-Charter/standards/*`) into the new project's root.
 2. Run Part 0's Quick Start sequence in order, in a Claude Code session opened directly in that project's real folder — not a scratch space — so the session and the files it produces are the same thing from the first command.
-3. Fill in Part 4's seven skeletons for real, even in a one-person build — don't leave any blank (the seventh, `ai-model-standards.md`, only applies once a capability ships a trained or fine-tuned model).
+3. Fill in Part 4's eight standards files for real, even in a one-person build — don't leave any blank (plus the additive `ai-model-standards.md`, which only applies once a capability ships a trained or fine-tuned model).
 4. Simulate squads per Part 2, sequence phases per Part 2's method, and write the phased Build-Runbook.
-5. Confirm the Definition of Done is assembled from all six signatures before Phase 1 starts.
+5. Confirm the Definition of Done is assembled from all eight functions before Phase 1 starts.
 6. Whenever this process is extended — a new build type beyond web/mobile, a new standing default — write down the addition the same way this document does, so the next build starts from the update instead of rediscovering it independently.
 7. Before a governance body, CISO, or examiner review, also read `docs/Regulatory-Assessment.md` — not required to run a build, but the artifact that document is written for.
 8. Optionally, once a build's Definition of Done needs to hold up to outside scrutiny, set up cross-model verification (`scripts/cross-model-verify.sh`, `docs/Cross-Model-Verification.md`) — a reinforcement of the QA/Verification signature's independence, not a requirement for any build.
@@ -546,7 +620,7 @@ This README is the complete specification for Charter-Driven Development. What d
 
 - `.claude/commands/*.md` — currently stubs. Each needs real implementation matching its one-line description in Part 3.1.
 - `.claude/agents/*.md` — currently stubs. Each needs a real system prompt matching its role in Part 1.
-- `specs/00-Charter/standards/*.md` — the six skeletons from Part 4, copied in as literal starting templates (not filled in for any specific project yet — this repo is the template, not an instance of it).
+- `specs/00-Charter/standards/*.md` — the eight skeletons from Part 4, plus the additive `ai-model-standards.md`, copied in as literal starting templates (not filled in for any specific project yet — this repo is the template, not an instance of it).
 - `specs/00-Charter/charter.md` — a template non-negotiables file, structured but empty, ready for a new project to fill in at Part 0 step 3.
 - The remaining `specs/` subfolders (01 through 07) — placeholder READMEs exist; real per-project content gets written when someone runs Part 0 against an actual system, not in this template repo itself.
 

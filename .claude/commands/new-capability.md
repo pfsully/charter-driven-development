@@ -7,7 +7,7 @@ Scaffold a new capability consistently:
 1. Add it to `specs/01-Business-Capabilities/business-capabilities.md`'s inventory.
 2. Assign it to an existing simulated squad, or propose a new one (Part 2).
 3. Create its capability spec in the owning squad's territory.
-4. If it has real screens, require a wireframe (Part 4, 3b) before `/build-capability` can be used against it.
+4. If it has real screens, require a wireframe (Part 4, UX) before `/build-capability` can be used against it.
 5. Add a line for it to the relevant squad's gap log, seeded as "not yet built."
 
 ## To implement

@@ -6,7 +6,7 @@ Walk `specs/06-Definition-of-Done/definition-of-done.md` line by line for the ca
 
 1. **Identify the capability.** Use the current branch name, the most recent commit(s), or ask directly if it's ambiguous. Don't guess generously — if it's not clear which capability is under review, stop and ask.
 
-2. **Walk the checklist, one item at a time.** For each of the six signature items in `definition-of-done.md` (seven if `ai-model-standards.md` is in scope for this capability):
+2. **Walk the checklist, one item at a time.** For each of the eight function items in `definition-of-done.md` (nine if `ai-model-standards.md` is in scope for this capability):
    - Require a concrete piece of evidence — a passing test, a specific diff, a screenshot or recording for a UI change, a cited line in the relevant standards file the change conforms to.
    - Refuse to check a box on "looks right," "should be fine," or any other unverified assertion — including your own.
    - If a box can't be checked, stop, record it as open, and add or update an entry in the owning squad's gap log (`specs/gap-logs/<squad>-gap-log.md`) describing exactly what's missing. Never silently mark it done anyway, and never leave it uncounted for either — an unchecked item with no gap-log entry is worse than an honestly open one.

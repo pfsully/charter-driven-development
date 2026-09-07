@@ -13,6 +13,7 @@ required interfaces, versioning, deprecation policy.)
 one shared service/transition layer.")
 
 ## Owned by
-Enterprise Architecture (or: the founder/lead, wearing this hat).
-Reviewed every [cadence]. Amendments require this signature plus
-notice to the other five.
+Enterprise Architecture & Governance (or: the founder/lead, wearing
+this hat). Governs the other seven. Reviewed every [cadence].
+Amendments require this function's sign-off plus notice to the other
+seven.

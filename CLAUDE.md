@@ -2,7 +2,7 @@
 
 This file is loaded automatically by Claude Code at the start of every session in this repository.
 
-**Read this first, then `README.md`, then `specs/00-Charter/charter.md`.** Do not write code before the Charter and the six standards files in `specs/00-Charter/standards/` have been read for the capability you're about to touch.
+**Read this first, then `README.md`, then `specs/00-Charter/charter.md`.** Do not write code before the Charter and the eight standards files in `specs/00-Charter/standards/` have been read for the capability you're about to touch.
 
 ## What this repository is
 
@@ -25,5 +25,5 @@ Never implement more than one capability, screen, or endpoint in a single pass w
 ## Agents available
 
 - `spec-reviewer` — independent audit of finished work against `specs/`
-- `architecture-reviewer` — Enterprise Architecture signature, invoked on any new resource/service/data-flow
-- `privacy-auditor` — Security signature, invoked on any diff touching persistence, sync, networking, or a new integration
+- `architecture-reviewer` — Enterprise Architecture & Governance function, invoked on any new resource/service/data-flow
+- `privacy-auditor` — Security function, invoked on any diff touching persistence, sync, networking, or a new integration

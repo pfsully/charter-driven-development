@@ -6,7 +6,7 @@
 
 The QA/Verification signature's core discipline is a genuinely independent pass: whoever checks a change is not the same reasoning process that just built it, even when it's literally the same person or the same model wearing a different hat. Cross-model verification takes that one step further. Instead of a second pass from the same model that did the build — Claude reviewing Claude, from a fresh context — the verification pass runs on a model from a different vendor entirely, trained on different data, with different failure modes. Two independently-trained models converging on "this is correct" is stronger evidence than one model checking its own output twice, however genuinely separate that second look is.
 
-This is a reinforcement of the independence guarantee this framework already makes, not a new signature and not a requirement. A build that never sets this up still gets the real benefit of the six-signature model. This exists for teams that want to go one step further, and have the tooling to do it cheaply.
+This is a reinforcement of the independence guarantee this framework already makes, not a new signature and not a requirement. A build that never sets this up still gets the real benefit of the eight-function model. This exists for teams that want to go one step further, and have the tooling to do it cheaply.
 
 ## How it's wired
 

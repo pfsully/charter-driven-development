@@ -5,7 +5,7 @@
 ## Intended behavior
 Before writing any code for a named capability, read:
 1. `specs/00-Charter/charter.md` (non-negotiables — always)
-2. The relevant sections of all six files in `specs/00-Charter/standards/`
+2. The relevant sections of all eight files in `specs/00-Charter/standards/`
 3. The owning squad's `specs/Build-Procedure-<Squad>.md`
 4. The specific capability's spec under `specs/01-Business-Capabilities/` or `specs/07-Feature-Specs/`
 
