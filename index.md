@@ -58,6 +58,8 @@ Moving from Lite to Full is a sequence of small, named additions — never a rew
 
 CDD's Definition of Done and standards files map to real control frameworks — NIST AI RMF, NYDFS, NAIC model governance — for teams that need to show a governance body or examiner exactly where the process satisfies a requirement. See the [Regulatory Assessment](https://github.com/pfsully/charter-driven-development/blob/main/docs/Regulatory-Assessment.md) on GitHub.
 
+*This is a process-to-framework mapping, not legal advice — it isn't prepared or reviewed by an attorney and doesn't certify compliance for any specific organization or system. Consult qualified legal counsel for actual compliance decisions.*
+
 ## Read more
 
 - [Quick Start](quickstart.html) — the four steps to kick off a new build
