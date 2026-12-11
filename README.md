@@ -629,14 +629,8 @@ That's the specific gap this process fills. The Charter and its eight standards 
 
 ## Next steps for this repository specifically
 
-This README is the complete specification for Charter-Driven Development. What doesn't exist yet, and is the actual work of the next session:
+This README is the complete specification for Charter-Driven Development. The commands, the four agents, the charter and the standards templates are complete and generic, and the two operating protocols are written. What remains is per-project:
 
-- `.claude/commands/*.md` — currently stubs. Each needs real implementation matching its one-line description in Part 3.1.
-- `.claude/agents/*.md` — currently stubs. Each needs a real system prompt matching its role in Part 1.
-- `specs/00-Charter/standards/*.md` — the eight skeletons from Part 4, plus the additive `ai-model-standards.md`, copied in as literal starting templates (not filled in for any specific project yet — this repo is the template, not an instance of it).
-- `specs/00-Charter/charter.md` — a template non-negotiables file, structured but empty, ready for a new project to fill in at Part 0 step 3.
-- The remaining `specs/` subfolders (01 through 07) — placeholder READMEs exist; real per-project content gets written when someone runs Part 0 against an actual system, not in this template repo itself.
+- The `specs/` subfolders 01 through 07 hold placeholder READMEs; real content gets written when someone runs Part 0 against an actual system, not in this template repo itself.
 
-Open a new Claude Code session in this folder and point it at this README plus the `Next steps` list above to build the rest out.
-
-**Status update:** the commands, the four agents (including `qa-verifier`), the charter and the standards templates now carry complete, generic, fill-in-the-blanks content, and the two operating protocols are in `docs/Intent-Auto-Routing-Protocol.md` and `docs/Parallel-Squad-Worktree-Orchestration.md`. They are ready to copy into a new project per the Adoption Checklist.
+**Status:** the commands, the four agents (including `qa-verifier`), the charter and the standards templates now carry complete, generic, fill-in-the-blanks content, and the two operating protocols are in `docs/Intent-Auto-Routing-Protocol.md` and `docs/Parallel-Squad-Worktree-Orchestration.md`. They are ready to copy into a new project per the Adoption Checklist.
