@@ -1,28 +1,61 @@
-# /dod-check
+---
+description: Run the four reviewer agents at once and assemble the eight-signature Definition of Done
+argument-hint: "[what is being signed off; default: the current branch]"
+---
+Sign off: $ARGUMENTS
 
-Walk `specs/06-Definition-of-Done/definition-of-done.md` line by line for the capability just built. Refuse to check anything off on an assertion — every item needs a concrete piece of evidence, or it stays open.
+Walk `specs/06-Definition-of-Done/definition-of-done.md` for the capability just built. Nothing is checked off on an assertion: every signature needs a concrete piece of evidence, or it stays open. The reviewers start fresh, so the reasoning pass that built the work never certifies it (README.md Part 1).
 
-## What to do, in order
+**Lite tier:** with no reviewer agents installed, walk the short Lite checklist yourself in a fresh pass, item by item, with the same evidence rules. Everything below is the Full tier.
 
-1. **Identify the capability.** Use the current branch name, the most recent commit(s), or ask directly if it's ambiguous. Don't guess generously — if it's not clear which capability is under review, stop and ask.
+1. **Scope.** Identify what is being signed off: the branch, its base (the phase branch it was cut from, not the default branch), the head commit, `git diff --stat <base>...HEAD` and `git status --short`. If it is not clear which capability is under review, stop and ask. Read the Definition of Done.
 
-2. **Walk the checklist, one item at a time.** For each of the eight function items in `definition-of-done.md` (nine if `ai-model-standards.md` is in scope for this capability):
-   - Require a concrete piece of evidence — a passing test, a specific diff, a screenshot or recording for a UI change, a cited line in the relevant standards file the change conforms to.
-   - Refuse to check a box on "looks right," "should be fine," or any other unverified assertion — including your own.
-   - If a box can't be checked, stop, record it as open, and add or update an entry in the owning squad's gap log (`specs/gap-logs/<squad>-gap-log.md`) describing exactly what's missing. Never silently mark it done anyway, and never leave it uncounted for either — an unchecked item with no gap-log entry is worse than an honestly open one.
+2. **Start all four reviewers in one message**, as four Agent calls, so they run at the same time:
 
-3. **Run the QA/Verification signature's check as a genuinely independent pass.** This is not the same reasoning process that just built the capability rubber-stamping its own work from a fresh prompt. Re-read the capability spec (and its wireframe, if real screens are involved) from a clean context, and confirm the implementation matches it exactly — no undocumented behavior added, no scope quietly expanded beyond what was specified.
+   | Agent | Signs |
+   |---|---|
+   | `architecture-reviewer` | 1 Enterprise Architecture & Governance, 6 Development/Engineering |
+   | `spec-reviewer` | 2 Strategy & Executive Intent, 3 Business/Product, 4 UX |
+   | `privacy-auditor` | 5 Security, 8 Infrastructure & Cloud Operations |
+   | `qa-verifier` | 7 QA/Verification |
 
-4. **Optional: offer cross-model verification.** Check whether `scripts/cross-model-verify.sh` exists and `OPENAI_API_KEY` is set in the environment (check for its presence, e.g. `[ -n "$OPENAI_API_KEY" ]` — never print or log the key itself). If both are true, offer to run it:
+   If a trained or fine-tuned model is in scope, `architecture-reviewer` and `privacy-auditor` also each review their half of `ai-model-standards.md`; that is a specialization of signatures 1 and 5, not a ninth.
+
+   Give each one the base, the head commit, the capability ID, and the list of changed files. Do not use worktree isolation for reviewers: they must see uncommitted work, and none of them may edit. While they run, do not start builds or tests yourself: `qa-verifier` is using the machine.
+
+3. **Wait for all four.** Never predict or fill in a reviewer's result. When they return, check the evidence behind every REFUSED yourself, and spot-check at least one SIGNED item from each reviewer against the files. A reviewer that could not run something signs NOT CHECKED, and NOT CHECKED is not a pass.
+
+4. **Optional: cross-model verification.** If `scripts/cross-model-verify.sh` exists and `OPENAI_API_KEY` is set (test with `[ -n "$OPENAI_API_KEY" ]`; never print the key), offer to run:
 
    ```
    scripts/cross-model-verify.sh <path-to-diff> specs/06-Definition-of-Done/definition-of-done.md "<capability name>"
    ```
 
-   Treat this as a reinforcement of step 3, never a replacement for it — run it in addition to the independent pass above, not instead of it. See `docs/Cross-Model-Verification.md` for the full reasoning. If the script is missing, the environment isn't configured, or the call fails or times out, skip this step, note plainly in the recorded output that it was skipped and why, and continue with the rest of the Definition of Done — a missing cross-model pass is never a reason to fail the check, and a cross-model PASS is never a substitute for missing evidence elsewhere in the checklist.
+   It reinforces the independent review; it never replaces any signature. If it is missing, unconfigured, fails or times out, say it was skipped and why, and carry on. See `docs/Cross-Model-Verification.md`.
 
-5. **Record the result.** Append the outcome to `definition-of-done.md` (or wherever this build records DoD history) with a date, which items passed with what evidence, which items are still open with a pointer to their gap-log entry, and — if step 4 ran — the cross-model verdict alongside the rest, clearly labeled as an additional check rather than folded silently into "QA passed."
+5. **Assemble the sheet**, one line of evidence per signature:
 
-## Why this command matters
+   ```
+   DEFINITION OF DONE: <capability or phase>          commit <hash>, <date>
+   1 Enterprise Architecture   SIGNED | REFUSED | NOT CHECKED   <evidence>
+   2 Strategy                  ...
+   3 Business/Product          ...
+   4 UX                        ... (or "no screen changed")
+   5 Security                  ...
+   6 Development               ...
+   7 QA/Verification           ...
+   8 Infrastructure & Ops      ...
+   AI/ML model governance      n/a | SIGNED | REFUSED | NOT CHECKED
+   Cross-model check           not run | PASS | FAIL (additional, not a signature)
+   Gap log true      yes | no
+   Squad boundary    kept | crossed, agreed in <where>
+   RESULT: DONE | NOT DONE, because <reason>
+   Not checked: <everything no reviewer could verify>
+   Needs the owner: <decisions>
+   ```
 
-This is the command that turns "done" from a self-report into an evidence requirement. Every item it walks traces to a specific line in a specific standards file — never an assertion, and never certified by the same reasoning pass that built the thing being certified.
+   The result is **DONE** only with all eight signed, the gap log true today, and the squad boundary kept or its crossing agreed in writing.
+
+6. **Record it.** Append the sheet to the Definition of Done history (or wherever this build records it). For each item refused or not checked that has no gap ID yet, name the gap log it belongs in and the row to add; add the rows once the owner agrees. An unchecked item with no gap row is worse than an honestly open one.
+
+7. **Fix nothing in this command.** Offer to fix what was refused, each fix as its own pass followed by another `/dod-check`.

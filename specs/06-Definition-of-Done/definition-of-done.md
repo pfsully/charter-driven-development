@@ -24,3 +24,22 @@ Before any change is considered complete, confirm:
       state
 - [ ] Squad boundary: every path touched belongs to this change's own
       squad, or paths outside it were proposed and confirmed first
+
+## Who signs (Full tier)
+
+`/dod-check` starts four reviewer agents in one message. Between them they give the eight signatures; none of them wrote the change, and none of them edits.
+
+| # | Function | Reviewer |
+|---|---|---|
+| 1 | Enterprise Architecture & Governance | `architecture-reviewer` |
+| 2 | Strategy & Executive Intent | `spec-reviewer` |
+| 3 | Business/Product | `spec-reviewer` |
+| 4 | UX | `spec-reviewer` |
+| 5 | Security | `privacy-auditor` |
+| 6 | Development/Engineering | `architecture-reviewer` |
+| 7 | QA/Verification | `qa-verifier` (the only one that builds and runs tests) |
+| 8 | Infrastructure & Cloud Operations | `privacy-auditor` |
+
+AI/ML model governance, when in scope, is reviewed by `architecture-reviewer` and `privacy-auditor` together. The gap-log and squad-boundary lines are checked by `spec-reviewer` and confirmed by whoever runs `/dod-check`.
+
+Each signature is **SIGNED**, **REFUSED** or **NOT CHECKED**, with one line of evidence. NOT CHECKED is honest, and it is not a pass. A signature belongs to one commit: a later commit that changes code needs it again.

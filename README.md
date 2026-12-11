@@ -18,6 +18,8 @@ This is a personal framework — Charter-Driven Development — not a specific e
 | Why this isn't just "adopt GitHub Spec Kit" | Part 5 |
 | Regulatory/compliance alignment and audit posture, for a governance body or CISO sign-off | A separate document — `docs/Regulatory-Assessment.md` — kept out of this file so a build session doesn't have to load it |
 | Deciding how much process to adopt right now — a legacy system, a small BRD-driven build, or a full squad-simulated program | Adoption Tiers: Lite and Full (below, before Part 0) |
+| How Claude decides what process a plain-language request needs (a copy fix, a new screen, a charter change) | `docs/Intent-Auto-Routing-Protocol.md` |
+| Running several squads' builds at once with parallel subagents in git worktrees, and the four reviewers in parallel | `docs/Parallel-Squad-Worktree-Orchestration.md` |
 
 ---
 
@@ -50,7 +52,7 @@ Most teams should not start with the full squad-simulated, phase-sequenced, wire
 | **Squads** | None — one undivided capability list, one person or team doing all eight hats without formally naming them as separate "hats" | Simulated squads (Part 2), each with its own capability spec and gap log |
 | **Phase sequencing** | None, or ad hoc — build in the order that makes obvious sense | MVP-style phases with explicit in-scope/out-of-scope, a Definition of Done, and a demo script per phase |
 | **Wireframes** | Optional, lightweight — a short description of a screen is enough | Mandatory spec artifact (Part 4, UX) — a screen isn't built until its wireframe exists |
-| **Subagents** | None, or just `spec-reviewer` | `spec-reviewer` plus `privacy-auditor` and `architecture-reviewer` |
+| **Subagents** | None, or just `spec-reviewer` | `spec-reviewer` plus `privacy-auditor`, `architecture-reviewer` and `qa-verifier`, started together by `/dod-check` |
 | **Gap log** | One shared list for the whole build | One gap log per simulated squad |
 
 **`ai-model-standards.md` is tier-independent.** Whether a build is Lite or Full, the moment a capability ships a trained or fine-tuned model, that file gets filled in — additive status doesn't depend on which tier the rest of the build is running.
@@ -169,6 +171,13 @@ For a solo build, "propose and confirm" means: stop, name explicitly which simul
 
 Never implement more than one screen, endpoint, or capability in a single Claude-assisted pass without a Definition-of-Done checkpoint in between. This is the single biggest lesson carried forward from every build this framework is drawn from: a fast, capable Claude session drifting from its own spec is caught early by this pacing discipline, and caught expensively — or not at all — without it.
 
+### Routing requests, and running squads in parallel
+
+Two protocols put this discipline into day-to-day use. Each has a short version in `CLAUDE.md` and a full version in `docs/`:
+
+- **Natural-Language Intent Auto-Routing** (`docs/Intent-Auto-Routing-Protocol.md`) sorts every request into one of three tiers before anything is touched: Tier 1 (copy, polish, a bug inside one squad) is fixed in one pass with a failing-first test; Tier 2 (a new feature or screen) goes through `/new-capability`, `/spec-check`, `/build-capability` and `/dod-check`, pausing only for wireframe approval, a real architectural doubt, or cross-squad impact; Tier 3 (the charter, security or data classification, a shared contract) stops before any code until the owner approves an ADR or charter amendment. When in doubt, the higher tier wins.
+- **Parallel Squad Worktree Orchestration** (`docs/Parallel-Squad-Worktree-Orchestration.md`) says when one-capability-at-a-time can run as several squads at once: one subagent per squad in its own git worktree, at most four, only with approved specs, disjoint paths, no dependencies between tasks and no shared-contract change; shared contracts are built alone first; branches merge back one at a time in dependency order with tests after each. Its second case is `/dod-check`'s four read-only reviewers running in parallel.
+
 ---
 
 ## Part 3 — Folder Structure and Tooling
@@ -189,6 +198,10 @@ Never implement more than one screen, endpoint, or capability in a single Claude
       spec-reviewer.md                <- independent audit of finished work against specs/
       architecture-reviewer.md        <- EA signature, operationalized: new resource/service/data-flow review
       privacy-auditor.md              <- Security signature, operationalized: persistence/sync/integration review
+      qa-verifier.md                  <- QA/Verification signature, operationalized: the only reviewer that builds and runs tests
+  docs/
+    Intent-Auto-Routing-Protocol.md          <- which tier a plain-language request is, and what each tier does
+    Parallel-Squad-Worktree-Orchestration.md <- parallel squad subagents in worktrees; parallel read-only reviewers
   specs/
     00-Charter/
       charter.md
@@ -625,3 +638,5 @@ This README is the complete specification for Charter-Driven Development. What d
 - The remaining `specs/` subfolders (01 through 07) — placeholder READMEs exist; real per-project content gets written when someone runs Part 0 against an actual system, not in this template repo itself.
 
 Open a new Claude Code session in this folder and point it at this README plus the `Next steps` list above to build the rest out.
+
+**Status update:** the commands, the four agents (including `qa-verifier`), the charter and the standards templates now carry complete, generic, fill-in-the-blanks content, and the two operating protocols are in `docs/Intent-Auto-Routing-Protocol.md` and `docs/Parallel-Squad-Worktree-Orchestration.md`. They are ready to copy into a new project per the Adoption Checklist.

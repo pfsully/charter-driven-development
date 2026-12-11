@@ -14,6 +14,29 @@ If you're seeing this file inside the CDD template repository itself (check: doe
 
 Never implement more than one capability, screen, or endpoint in a single pass without a Definition-of-Done checkpoint in between. If you're not sure whether something counts as "one capability," stop and ask rather than guessing generously.
 
+## Routing a request
+
+Sort every request, in plain words or not, into one tier before touching anything. If it fits two, take the higher. Full protocol: `docs/Intent-Auto-Routing-Protocol.md`.
+
+| Tier | What it is | What to do, without being asked |
+|---|---|---|
+| **1** | Words on a screen, polish, or a bug inside one squad's paths | In one pass: a row in that squad's gap log; the screen's spec updated if what it says or does changes; the fix, with a test that fails without it; that module's tests and a zero-warning build; the row closed. Then report |
+| **2** | A new feature or a new screen | `/new-capability`, then `/spec-check`; the spec and, for a screen, its wireframe. Stop only for the owner's wireframe approval, a real architectural doubt, or a change that reaches another squad. Then `/build-capability` and `/dod-check` |
+| **3** | The charter, security or data classification, or a shared contract | Stop before any code. Put the ADR or charter amendment to the owner, and wait for an explicit yes |
+
+The project's **Never** list holds in every tier.
+
+## Never
+
+(In a real project, copy the charter's Never list here. Typical entries: weaken, skip or loosen a test; build a screen whose wireframe the owner hasn't approved; merge into the default branch, force-push, or open a pull request unless the owner asks; hand-edit a generated file.)
+
+## Parallel squad orchestration
+
+The owner may authorize Claude Code to start subagents without asking, in two cases. Full protocol, with the squad and shared-contract tables to fill in: `docs/Parallel-Squad-Worktree-Orchestration.md`.
+
+- **Building:** one subagent per squad, each in its own git worktree, only when every task has an approved spec, stays inside one squad's paths, needs no other task's result, and changes no shared contract. At most four at once, started in one message. Shared-contract work is done alone, first, and committed; each brief gets that commit's hash, its own build folder, and runs only its own module's tests. Branches merge back one at a time in dependency order, with tests after each. A conflict in a shared contract means the split was wrong: stop and continue in order.
+- **Reviewing:** `/dod-check` starts the four reviewer agents in one message, in the main folder, read-only. Only `qa-verifier` builds or runs tests.
+
 ## Commands available
 
 - `/spec-check` — read the spec before writing code for a named capability
@@ -27,3 +50,10 @@ Never implement more than one capability, screen, or endpoint in a single pass w
 - `spec-reviewer` — independent audit of finished work against `specs/`
 - `architecture-reviewer` — Enterprise Architecture & Governance function, invoked on any new resource/service/data-flow
 - `privacy-auditor` — Security function, invoked on any diff touching persistence, sync, networking, or a new integration
+- `qa-verifier` — QA/Verification function: the only reviewer that builds and runs tests, and reports what the commands printed
+
+`/dod-check` starts all four at once; between them they give the eight Definition-of-Done signatures (architecture-reviewer: 1 and 6; spec-reviewer: 2, 3 and 4; privacy-auditor: 5 and 8; qa-verifier: 7).
+
+## Reporting
+
+Plain words, results first. Say which tier the request was, what ran and what it printed, what wasn't checked, and anything the owner must decide.
