@@ -20,6 +20,7 @@ This is a personal framework — Charter-Driven Development — not a specific e
 | Deciding how much process to adopt right now — a legacy system, a small BRD-driven build, or a full squad-simulated program | Adoption Tiers: Lite and Full (below, before Part 0) |
 | How Claude decides what process a plain-language request needs (a copy fix, a new screen, a charter change) | `docs/Intent-Auto-Routing-Protocol.md` |
 | Running several squads' builds at once with parallel subagents in git worktrees, and the four reviewers in parallel | `docs/Parallel-Squad-Worktree-Orchestration.md` |
+| What happens to a bug or QA note that arrives mid-work, and how it is prioritized without derailing the step in progress | `docs/QA-Triage-Protocol.md`, with `templates/QA_BACKLOG.md` |
 
 ---
 
@@ -173,10 +174,11 @@ Never implement more than one screen, endpoint, or capability in a single Claude
 
 ### Routing requests, and running squads in parallel
 
-Two protocols put this discipline into day-to-day use. Each has a short version in `CLAUDE.md` and a full version in `docs/`:
+Three protocols put this discipline into day-to-day use. Each has a short version in `CLAUDE.md` and a full version in `docs/`:
 
 - **Natural-Language Intent Auto-Routing** (`docs/Intent-Auto-Routing-Protocol.md`) sorts every request into one of three tiers before anything is touched: Tier 1 (copy, polish, a bug inside one squad) is fixed in one pass with a failing-first test; Tier 2 (a new feature or screen) goes through `/new-capability`, `/spec-check`, `/build-capability` and `/dod-check`, pausing only for wireframe approval, a real architectural doubt, or cross-squad impact; Tier 3 (the charter, security or data classification, a shared contract) stops before any code until the owner approves an ADR or charter amendment. When in doubt, the higher tier wins.
 - **Parallel Squad Worktree Orchestration** (`docs/Parallel-Squad-Worktree-Orchestration.md`) says when one-capability-at-a-time can run as several squads at once: one subagent per squad in its own git worktree, at most four, only with approved specs, disjoint paths, no dependencies between tasks and no shared-contract change; shared contracts are built alone first; branches merge back one at a time in dependency order with tests after each. Its second case is `/dod-check`'s four read-only reviewers running in parallel.
+- **QA Triage & Pipeline Insertion** (`docs/QA-Triage-Protocol.md`) decides what happens to a finding that arrives mid-work: an active gate is never interrupted unless the finding loses data silently or blocks the step; each finding is classified P0 (next commit), P1 (the upcoming step that covers it, added to its acceptance criteria and gates) or P2 (backlog), sanitized against the project's naming, legal and architecture rules, and logged in `QA_BACKLOG.md` from `templates/QA_BACKLOG.md`; no P0 or P1 closes without a regression test that recreates it.
 
 ---
 
@@ -202,6 +204,10 @@ Two protocols put this discipline into day-to-day use. Each has a short version 
   docs/
     Intent-Auto-Routing-Protocol.md          <- which tier a plain-language request is, and what each tier does
     Parallel-Squad-Worktree-Orchestration.md <- parallel squad subagents in worktrees; parallel read-only reviewers
+    QA-Triage-Protocol.md                    <- what happens to a finding that arrives mid-work: P0, P1, P2
+  templates/
+    README.md                                <- the template index
+    QA_BACKLOG.md                            <- starter QA backlog table
   specs/
     00-Charter/
       charter.md

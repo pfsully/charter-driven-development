@@ -26,6 +26,15 @@ Sort every request, in plain words or not, into one tier before touching anythin
 
 The project's **Never** list holds in every tier.
 
+## QA triage
+
+Findings that arrive mid-work go into the project's `QA_BACKLOG.md` (from `templates/QA_BACKLOG.md`). Full protocol: `docs/QA-Triage-Protocol.md`.
+
+- **Never interrupt an active gate** (a running test suite or sign-off) unless the finding causes silent data loss or blocks the step in hand.
+- **Classify:** **P0** silent data loss, a crash or a wrong-target write, fixed at the start of the next commit or step; **P1** a gap an upcoming step covers, added to that step's acceptance criteria and gates; **P2** non-blocking, to the backlog without widening the step in hand.
+- **Sanitize** each note against the project's naming, legal and architecture rules before logging it.
+- **No P0 or P1 closes** without an automated unit or UI test that recreates it and fails without the fix.
+
 ## Never
 
 (In a real project, copy the charter's Never list here. Typical entries: weaken, skip or loosen a test; build a screen whose wireframe the owner hasn't approved; merge into the default branch, force-push, or open a pull request unless the owner asks; hand-edit a generated file.)
