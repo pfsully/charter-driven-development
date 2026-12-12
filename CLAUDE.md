@@ -26,6 +26,38 @@ Sort every request, in plain words or not, into one tier before touching anythin
 
 The project's **Never** list holds in every tier.
 
+## Ask first, or apply and digest
+
+Full rules: `docs/Process-Efficiencies.md`. Every decision inside a request is Tier A (ask the owner first) or Tier B (apply the
+safest charter-compliant option without pausing mid-build, and list it in one **checkpoint digest**,
+`templates/CHECKPOINT_DIGEST.md`, at the step's end or in the next report). They map onto the routing tiers above:
+
+| Routing tier | Decision tier |
+|---|---|
+| **1** | **B**: wording, layout polish that breaks nothing, a bug fix with its failing-first test. It becomes A if it touches anything in the A list |
+| **2** | **A** for its wireframe, a real architectural doubt, or a change that reaches another squad; **B** for the build choices inside the approved spec and wireframe |
+| **3** | **A**, always |
+
+- **Always A:** architecture and ADR changes; data migrations or deletions; payments, products and pricing; security, trademark
+  and legal rules; a new screen's wireframe.
+- **Test changes:** B only when they loosen nothing (a lookup that finds the same control, a fixture set up the way the real
+  thing is). A change that loosens anything is A: a removed or weaker assertion, a skip, a wider tolerance, a longer timeout, a
+  shorter or smaller gate. The project's Never list may forbid it outright.
+- Unsure which? It's A.
+
+## Process rules
+
+- **Unattended GUI and timing runs:** run a preflight for system dialogs before a GUI suite (`scripts/gui-preflight.swift` on
+  macOS) and never answer one. Keep the display awake only while the run lasts, by wrapping it in the keep-awake command. Group
+  long timing and GUI suites into a scheduled window. While a timing gate runs, nothing else compiles or tests.
+- **Guardrails on every commit:** a fast set of tests scans user-facing strings, asset licences, storage paths and the
+  architecture rules before each commit, from day one.
+- **Layout assertions:** a new or changed view gets a UI-test frame check: its controls sit inside the safe viewport, and
+  neighbouring text and badges never overlap (`CGRect.intersects == false`). After each UI milestone, run the 5-minute device
+  smoke pass (`templates/DEVICE_SMOKE_CHECKLIST.md`).
+- **New, or copy first:** imports, migrations and edits to bundled samples or templates create a new record or a backup copy by
+  default. Existing user data is never overwritten silently.
+
 ## QA triage
 
 Findings that arrive mid-work go into the project's `QA_BACKLOG.md` (from `templates/QA_BACKLOG.md`). Full protocol: `docs/QA-Triage-Protocol.md`.
@@ -65,4 +97,4 @@ The owner may authorize Claude Code to start subagents without asking, in two ca
 
 ## Reporting
 
-Plain words, results first. Say which tier the request was, what ran and what it printed, what wasn't checked, and anything the owner must decide.
+Plain words, results first. Include the checkpoint digest when there are Tier B choices to list. Say which tier the request was, what ran and what it printed, what wasn't checked, and anything the owner must decide.
