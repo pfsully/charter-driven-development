@@ -21,6 +21,7 @@ This is a personal framework — Charter-Driven Development — not a specific e
 | How Claude decides what process a plain-language request needs (a copy fix, a new screen, a charter change) | `docs/Intent-Auto-Routing-Protocol.md` |
 | Running several squads' builds at once with parallel subagents in git worktrees, and the four reviewers in parallel | `docs/Parallel-Squad-Worktree-Orchestration.md` |
 | What happens to a bug or QA note that arrives mid-work, and how it is prioritized without derailing the step in progress | `docs/QA-Triage-Protocol.md`, with `templates/QA_BACKLOG.md` |
+| When the work will be done, and what each new request moves, by day | `docs/Project-Plan-Tracking.md`, with `templates/PROJECT_PLAN.md` and `/plan` |
 | When to ask the owner and when to apply a safe default and report it in a digest; unattended GUI runs; guardrail tests; layout checks; non-destructive data | `docs/Process-Efficiencies.md`, with `templates/CHECKPOINT_DIGEST.md` and `templates/DEVICE_SMOKE_CHECKLIST.md` |
 
 ---
@@ -175,11 +176,12 @@ Never implement more than one screen, endpoint, or capability in a single Claude
 
 ### Routing requests, and running squads in parallel
 
-Four protocols put this discipline into day-to-day use. Each has a short version in `CLAUDE.md` and a full version in `docs/`:
+Five protocols put this discipline into day-to-day use. Each has a short version in `CLAUDE.md` and a full version in `docs/`:
 
 - **Natural-Language Intent Auto-Routing** (`docs/Intent-Auto-Routing-Protocol.md`) sorts every request into one of three tiers before anything is touched: Tier 1 (copy, polish, a bug inside one squad) is fixed in one pass with a failing-first test; Tier 2 (a new feature or screen) goes through `/new-capability`, `/spec-check`, `/build-capability` and `/dod-check`, pausing only for wireframe approval, a real architectural doubt, or cross-squad impact; Tier 3 (the charter, security or data classification, a shared contract) stops before any code until the owner approves an ADR or charter amendment. When in doubt, the higher tier wins.
 - **Parallel Squad Worktree Orchestration** (`docs/Parallel-Squad-Worktree-Orchestration.md`) says when one-capability-at-a-time can run as several squads at once: one subagent per squad in its own git worktree, at most four, only with approved specs, disjoint paths, no dependencies between tasks and no shared-contract change; shared contracts are built alone first; branches merge back one at a time in dependency order with tests after each. Its second case is `/dod-check`'s four read-only reviewers running in parallel.
 - **QA Triage & Pipeline Insertion** (`docs/QA-Triage-Protocol.md`) decides what happens to a finding that arrives mid-work: an active gate is never interrupted unless the finding loses data silently or blocks the step; each finding is classified P0 (next commit), P1 (the upcoming step that covers it, added to its acceptance criteria and gates) or P2 (backlog), sanitized against the project's naming, legal and architecture rules, and logged in `QA_BACKLOG.md` from `templates/QA_BACKLOG.md`; no P0 or P1 closes without a regression test that recreates it.
+- **Project Plan Tracking** (`docs/Project-Plan-Tracking.md`) keeps one plan by day, private to the project: sizes come from finished steps of the same kind, never from hope; each new request is routed, sized and placed, and the report that logs it says how far it moves the end of the queue; slips are written down with their reason; the plan never changes scope or shortens a gate. `/plan` does the daily update.
 - **Process Efficiencies** (`docs/Process-Efficiencies.md`) keeps a build moving without losing control of it. Tier A decisions (architecture, data migrations or deletions, pricing, security and legal rules, new wireframes) are always asked first. Tier B choices (low-risk wording, layout polish, test-harness changes) take the safest charter-compliant option and are listed together in one checkpoint digest. GUI suites start with a preflight for system dialogs and run in a scheduled window, with the display kept awake only for the run. Guardrail tests scan strings, licences, storage paths and architecture rules on every commit. Every new or changed view gets a no-overlap frame check, plus a 5-minute device smoke pass after each UI milestone. Imports, migrations and template edits copy first and never overwrite silently.
 
 ---
@@ -198,6 +200,7 @@ Four protocols put this discipline into day-to-day use. Each has a short version
       new-capability.md              <- scaffold a brand-new capability consistently
       adr.md                         <- record an architecture decision when one is made
       build-capability.md            <- one screen/endpoint/flow per pass
+      plan.md                        <- the daily plan update, or a new request placed in it
     agents/
       spec-reviewer.md                <- independent audit of finished work against specs/
       architecture-reviewer.md        <- EA signature, operationalized: new resource/service/data-flow review
@@ -208,9 +211,11 @@ Four protocols put this discipline into day-to-day use. Each has a short version
     Parallel-Squad-Worktree-Orchestration.md <- parallel squad subagents in worktrees; parallel read-only reviewers
     QA-Triage-Protocol.md                    <- what happens to a finding that arrives mid-work: P0, P1, P2
     Process-Efficiencies.md                  <- Tier A / Tier B and the checkpoint digest; four more process rules
+    Project-Plan-Tracking.md                 <- the plan by day, and what each new request moves
   templates/
     README.md                                <- the template index
     QA_BACKLOG.md                            <- starter QA backlog table
+    PROJECT_PLAN.md                          <- the plan by day: now, next, waiting, changes
     CHECKPOINT_DIGEST.md                     <- the Tier B choices made in a step, in one list
     DEVICE_SMOKE_CHECKLIST.md                <- the 5-minute real-device pass after a UI milestone
   scripts/

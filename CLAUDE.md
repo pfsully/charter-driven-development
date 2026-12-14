@@ -67,6 +67,15 @@ Findings that arrive mid-work go into the project's `QA_BACKLOG.md` (from `templ
 - **Sanitize** each note against the project's naming, legal and architecture rules before logging it.
 - **No P0 or P1 closes** without an automated unit or UI test that recreates it and fails without the fix.
 
+## Project plan tracking
+
+One plan by day in the project's own `PROJECT_PLAN.md` (from `templates/PROJECT_PLAN.md`), never in a public repository. Full protocol:
+`docs/Project-Plan-Tracking.md`; `/plan` updates it.
+
+- **Sizes from the record:** estimate the whole step (build, tests, sign-off, fixes) against finished steps of its kind.
+- **A new request moves the plan openly:** give it a size and a place, and say the new end date of the queue in the report that logs it.
+- **Never a gate:** a date never shortens a test or overrules the Definition of Done.
+
 ## Never
 
 (In a real project, copy the charter's Never list here. Typical entries: weaken, skip or loosen a test; build a screen whose wireframe the owner hasn't approved; merge into the default branch, force-push, or open a pull request unless the owner asks; hand-edit a generated file.)
@@ -84,6 +93,7 @@ The owner may authorize Claude Code to start subagents without asking, in two ca
 - `/dod-check` — walk the Definition of Done, evidence not assertion (optionally reinforced with cross-model verification — see `docs/Cross-Model-Verification.md`)
 - `/new-capability` — scaffold a brand-new capability consistently
 - `/adr` — record an architecture decision when one is made
+- `/plan` — update the project plan by day, or place a new request in it and say what it moves
 - `/build-capability` — build one screen/endpoint/flow per pass, matched against its wireframe
 
 ## Agents available
