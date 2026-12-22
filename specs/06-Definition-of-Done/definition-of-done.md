@@ -18,6 +18,9 @@ Before any change is considered complete, confirm:
       applicable section of ai-model-standards.md complete
 - [ ] Verification: required evidence attached per
       qa-verification-standards.md
+- [ ] Testing personas: the suites of every persona this change touches
+      pass, and the launch-gate persona's suite passes on real target
+      hardware before a release (testing-personas.md)
 - [ ] Engineering: follows required patterns and non-functional
       requirements (dev-standards.md)
 - [ ] The gap log reflects the current, real state — not the intended
