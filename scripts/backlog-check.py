@@ -24,12 +24,14 @@ STATES = {"approved": "approved", "accepted": "approved", "proposed": "waiting",
 DATE = re.compile(r"\b(20\d\d-\d\d-\d\d)\b")
 CLOSED_ROW = re.compile(r"\b(done|built|fixed|closed|won't do|signed)\b", re.I)
 NEGATED = re.compile(r"\b(?:not|never|isn't|aren't|wasn't)\s+(?:yet\s+)?(?:been\s+)?(?:done|built|fixed|closed|signed)\b", re.I)
+PARTLY = re.compile(r"^\W*(?:partly|partially|partial|engine only|in part)\b", re.I)
 LIVE = re.compile(r"<!--\s*live\s*-->(.*?)<!--\s*/live\s*-->", re.I | re.S)
 
 
 def ids(text):
     """Every ID in the text, ranges expanded: "W7–W9" is W7, W8 and W9."""
     found = []
+    text = re.sub(r"\b([A-Z]{2,6})s(?=[ -]?\d)", r"\1", text)  # "ADRs 0050–0052" is ADR 0050–0052
     for prefix, first, suffix, last in ID.findall(text):
         prefix = prefix.replace(" ", "-")
         numbers = [first]
@@ -67,13 +69,14 @@ def live_plan(text):
 
 
 def table_rows(names):
-    """(row text, is it closed) for every table row, by its last cell. "Not built yet" is open."""
+    """(row text, is it closed, is it partly done) for every table row, by its last cell. "Not built yet" and "Partly built" are open."""
     rows = []
     for name in names:
         for line in pathlib.Path(name).read_text(encoding="utf-8").splitlines():
             if line.startswith("|") and not re.fullmatch(r"[|\s:-]+", line):
                 last = line.strip().strip("|").split("|")[-1]
-                rows.append((line, bool(CLOSED_ROW.search(NEGATED.sub("", last)))))
+                partly = bool(PARTLY.search(last))
+                rows.append((line, not partly and bool(CLOSED_ROW.search(NEGATED.sub("", last))), partly))
     return rows
 
 
@@ -108,9 +111,12 @@ def main():
     planned = set(wanted(ids(plan)))
     # A row vouches for every ID it names, because a screen is often closed under its capability's row. But an item's own row has the
     # last word: while that is open, a closed row that mentions the item in passing closes nothing.
-    own_open = {i for text, closed in backlog + records if not closed for i in wanted(ids(text.strip("|").split("|")[0]))}
-    done = {i for text, closed in backlog + records if closed for i in wanted(ids(text))}
-    queued = {i for text, closed in backlog if not closed for i in wanted(ids(text))}
+    own_open = {i for text, closed, _ in backlog + records if not closed for i in wanted(ids(text.strip("|").split("|")[0]))}
+    done = {i for text, closed, _ in backlog + records if closed for i in wanted(ids(text))}
+    queued = {i for text, closed, _ in backlog if not closed for i in wanted(ids(text))}
+
+    partly_built = [" | ".join(c.strip() for c in text.strip("|").split("|")[:2])[:160] for text, _, partly in records if partly
+                    and not set(ids(text.strip("|").split("|")[0])) & set(ids(plan))]
 
     unplaced, row_only, claimed, waiting, unknown, placed = [], [], [], [], [], 0
     for path in files:
@@ -156,11 +162,12 @@ def main():
               "place. Items may be missed.")
     section("APPROVED, NO PLACE anywhere", unplaced)
     section("ONLY AN OPEN ROW, not in the plan: is the step that row names still coming?", row_only)
+    section("PARTLY BUILT, the rest not in the plan", partly_built)
     section("CLAIMED DONE, to check against the code", claimed)
     section(f"WAITING ON AN ANSWER for more than {args.stale_days} days", waiting)
     section("NO READABLE STATUS LINE", unknown)
     print(f"\nIn the live plan: {placed}")
-    return 1 if unplaced or row_only else 0
+    return 1 if unplaced or row_only or partly_built else 0
 
 
 if __name__ == "__main__":

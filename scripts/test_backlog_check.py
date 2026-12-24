@@ -57,6 +57,18 @@ class BacklogCheck(unittest.TestCase):
             done="| CAP-7 | Open a template | Proposed |\n| CAP-8 | A shelf for W1 | Built |\n")
         self.assertIn("W1", sections["ONLY AN OPEN ROW"][0])
 
+    def test_a_plural_range_places_each_item(self):
+        result, _ = self.run_check({"a.md": "# ADR 0051: Storage\n**Status: Accepted** 2026-01-02\n"}, self.LIVE.format("ADRs 0050–0052"))
+        self.assertEqual(result.returncode, 0)
+
+    def test_a_partly_built_capability_is_listed_until_the_plan_names_it(self):
+        rows = "| CAP-7 | Mix live | Partly built: no solo yet |\n"
+        result, sections = self.run_check({}, self.LIVE.format("W2"), done=rows)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("CAP-7", sections["PARTLY BUILT"][0])
+        result, _ = self.run_check({}, self.LIVE.format("CAP-7"), done=rows)
+        self.assertEqual(result.returncode, 0)
+
     def test_not_built_yet_is_not_done(self):
         _, sections = self.run_check({"a.md": "# W1 Export\n**Status: Approved** 2026-01-02\n"}, self.LIVE.format("W2"),
                                      done="| W1 | Export | not yet built |\n")

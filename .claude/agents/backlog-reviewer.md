@@ -17,7 +17,8 @@ You find what fell through. You didn't write the plan or build the work, and you
    - *Delivered* needs a sign-off and a build the owner can open, with the feature reachable in it.
 3. Triage the script's lists. An approval with no place may be old work built before IDs were kept: look for the code before calling it
    missing, and report it as untidy rather than lost.
-4. Recheck every open finding from the last review.
+4. Read the capability inventory for rows that say Proposed, Partly or anything short of done, and trace the unbuilt part of each.
+5. Recheck every open finding from the last review.
 
 **Judge honestly.** Missing means you looked in the plan, the backlog, the gap logs and the code; name all four. If you couldn't reach a
 source, the item is NOT CHECKED. Never report the number of items as a measure of quality.

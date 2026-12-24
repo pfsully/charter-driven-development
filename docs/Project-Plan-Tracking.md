@@ -15,7 +15,7 @@ in a public repository: dates, scope and priorities are the owner's business). I
 3. **Next:** the queue after this week, one row per step or module, with a date range and a note on what it needs first.
 4. **Waiting:** requests accepted but not yet placed in the queue, each with what it needs first and a rough size.
 
-Keep *Now*, *Next* and *Waiting* between the `<!-- live -->` markers, and move a superseded table out of them. Anything the owner approves
+Keep *Now* and *Next* between the `<!-- live -->` markers. *Waiting* and superseded tables stay outside them. Anything the owner approves
 gets its row the same day; [Backlog Review](Backlog-Review.md) checks that it did.
 
 ## 2. Sizes come from the record, not from hope

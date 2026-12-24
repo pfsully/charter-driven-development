@@ -21,6 +21,7 @@ An item has the state it can prove, never the one a document claims for it. What
 - **Approved, not scheduled:** the most expensive gap, because the owner believes it's coming.
 - **Scheduled into something finished:** its row names a step or module that has closed without it.
 - **Approved bigger than scheduled:** a revision grew the item ("12 templates" became "30"), and the plan still has the first size.
+- **Built in part:** the visible half shipped and the row says "Partly"; nobody scheduled the rest.
 - **Built, not delivered:** merged to a side branch, switched off, or on one machine only.
 - **Waiting on nobody:** a question the owner never saw, or an answer nobody acted on.
 
@@ -38,12 +39,13 @@ approvals and works forward to the code, never backward from the plan, because a
 ## 3. The mechanical part
 
 [`scripts/backlog-check.py`](../scripts/backlog-check.py) reads the status line of every spec, wireframe and ADR and lists the approved
-ones that the live plan doesn't name. It has no dependencies, changes nothing, and exits 1 when something is unplaced. Three conventions
+ones that the live plan doesn't name. It has no dependencies, changes nothing, and exits 1 when something is unplaced. It also lists capabilities marked "Partly" built whose remainder the plan doesn't name. Three conventions
 make it work:
 
 1. **A status line** near the top of each spec, state first, then date: `**Status: Approved** (the owner, 2026-01-31)`. The ID is in
    the title.
-2. **A marked live plan.** Wrap *Now*, *Next* and *Waiting* in `<!-- live -->` and `<!-- /live -->`. Old tables kept for history name
+2. **A marked live plan.** Wrap *Now* and *Next* in `<!-- live -->` and `<!-- /live -->`. Leave *Waiting* outside, so an approved item
+   keeps being listed until it has a real place. Old tables kept for history name
    everything that was ever planned, so without the markers a stale mention hides a real gap.
 3. **An item's own row is the truth.** A row in another item's name that mentions it closes nothing.
 
@@ -54,7 +56,7 @@ The script finds what has an ID and a status line. It can't see a request that w
 
 | When | What | Who |
 |---|---|---|
-| **Every approval** | The same change that marks a spec Approved gives it a plan row or a dated place in *Waiting* | Whoever records the approval |
+| **Every approval** | The same change that marks a spec Approved gives it a plan row, or a dated line in *Waiting* that the check keeps listing | Whoever records the approval |
 | **Daily,** with the plan update | The script, and any approval from that day | The session that keeps the plan |
 | **Weekly,** and before a milestone or release | The full `/backlog-review`: groom, then review everything since the last one | An independent session or agent |
 | **When a module or step closes** | Every open row that names it is placed again before it closes | The session closing it |

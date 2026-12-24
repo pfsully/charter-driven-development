@@ -20,12 +20,12 @@ Kept by the Project Plan Tracking protocol (`docs/Project-Plan-Tracking.md`). Pr
 |---|---|---|---|
 | <dd – dd> | <module or step> | <wireframe, ADR, owner's decision> | <n days> → <n days> |
 
+<!-- /live -->
+
 ## Waiting to be placed
 | Item | Needs first | Rough size | Asked |
 |---|---|---|---|
 | <request> | <spec, wireframe, decision> | <n days> | <date> |
-
-<!-- /live -->
 
 ## Changes
 | Date | What came in or slipped | Size | Queue now ends |
