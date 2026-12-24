@@ -13,7 +13,8 @@ none, make it from the charter's queue, the backlog and the open branches, and a
 3. **A new request:** route it (Tier 1/2/3) and, for a finding, triage it (P0/P1/P2). Size it against finished steps of its kind; place
    it (P0 first, P1 in the step that covers it, anything else where the owner places it, or *Waiting*); add a row to *Changes* with its
    size and the date the queue now ends.
-4. **Change nothing else.** The plan never changes scope, shortens a gate, or starts work.
+4. **Check for gaps:** run `scripts/backlog-check.py` (`docs/Backlog-Review.md` §3) and place anything approved that has no row.
+5. **Change nothing else.** The plan never changes scope, shortens a gate, or starts work.
 
 Report: what's done since last time, what slipped and why, today's and tomorrow's rows, the new end of the queue, and any decision
 only the owner can make (an order, a deferral).

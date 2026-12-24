@@ -76,5 +76,18 @@ asset, and record attributions in one generated file.
 - **Model card:** what it does, what it was trained on, limits, and on-device cost.
 - An on-device model should only **pick from a closed list of actions with bounded values**; it never invents a setting.
 
-## 15. Test-machine setup
+## 15. Approved is not scheduled
+The costliest misses were not bad builds. They were good specs, approved and filed, that no plan row named, found weeks later when the
+owner asked for them. Check for them on a schedule: [Backlog Review](Backlog-Review.md).
+
+## 16. Tuning something against real examples
+For work judged by its output (an importer, a parser, a recognizer), a green unit suite says little about the next real input.
+- **Score before and after** on the same set of real examples, and keep both numbers. A change that lifts one example and drops three
+  others is visible only this way.
+- **One item at a time:** when feedback is about one example, rerun and check that one closely, then do a quick pass over the rest to see
+  that they still work. Save the full regression run for the batch.
+- **Every complaint becomes a case** in the set, so it can't return unnoticed.
+- **Real inputs stay private and unchanged:** work on copies, and commit only made-up or licensed examples.
+
+## 17. Test-machine setup
 See [runbooks/Test-Machine.md](../runbooks/Test-Machine.md).

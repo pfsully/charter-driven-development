@@ -76,6 +76,16 @@ One plan by day in the project's own `PROJECT_PLAN.md` (from `templates/PROJECT_
 - **A new request moves the plan openly:** give it a size and a place, and say the new end date of the queue in the report that logs it.
 - **Never a gate:** a date never shortens a test or overrules the Definition of Done.
 
+## Backlog review
+
+Approved isn't scheduled, and scheduled isn't built. Full protocol: `docs/Backlog-Review.md`; `/backlog-review` runs it.
+
+- **Same change:** marking a spec, wireframe or ADR Approved also gives it a row in the live plan, or a dated place in *Waiting*.
+- **Daily,** with the plan update: `scripts/backlog-check.py`. **Weekly,** and before a milestone: the full review, on a schedule that
+  starts itself, by a session or agent that didn't build the work.
+- **Closing a step or module** first re-places every open row that names it.
+- The review reads and reports. Only the owner drops an item; only the plan's keeper edits the plan.
+
 ## Never
 
 (In a real project, copy the charter's Never list here. Typical entries: weaken, skip or loosen a test; build a screen whose wireframe the owner hasn't approved; merge into the default branch, force-push, or open a pull request unless the owner asks; hand-edit a generated file.)
@@ -94,6 +104,7 @@ The owner may authorize Claude Code to start subagents without asking, in two ca
 - `/new-capability` — scaffold a brand-new capability consistently
 - `/adr` — record an architecture decision when one is made
 - `/plan` — update the project plan by day, or place a new request in it and say what it moves
+- `/backlog-review` — groom the backlog, then check that everything approved has a place and that "done" is true
 - `/build-capability` — build one screen/endpoint/flow per pass, matched against its wireframe
 
 ## Agents available
@@ -102,8 +113,9 @@ The owner may authorize Claude Code to start subagents without asking, in two ca
 - `architecture-reviewer` — Enterprise Architecture & Governance function, invoked on any new resource/service/data-flow
 - `privacy-auditor` — Security function, invoked on any diff touching persistence, sync, networking, or a new integration
 - `qa-verifier` — QA/Verification function: the only reviewer that builds and runs tests, and reports what the commands printed
+- `backlog-reviewer` — traces everything the owner asked for or approved to a live plan row or to code; started by `/backlog-review`, not part of the sign-off
 
-`/dod-check` starts all four at once; between them they give the eight Definition-of-Done signatures (architecture-reviewer: 1 and 6; spec-reviewer: 2, 3 and 4; privacy-auditor: 5 and 8; qa-verifier: 7).
+`/dod-check` starts the first four at once; between them they give the eight Definition-of-Done signatures (architecture-reviewer: 1 and 6; spec-reviewer: 2, 3 and 4; privacy-auditor: 5 and 8; qa-verifier: 7).
 
 ## Reporting
 

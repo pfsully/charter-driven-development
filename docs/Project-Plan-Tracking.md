@@ -15,6 +15,9 @@ in a public repository: dates, scope and priorities are the owner's business). I
 3. **Next:** the queue after this week, one row per step or module, with a date range and a note on what it needs first.
 4. **Waiting:** requests accepted but not yet placed in the queue, each with what it needs first and a rough size.
 
+Keep *Now*, *Next* and *Waiting* between the `<!-- live -->` markers, and move a superseded table out of them. Anything the owner approves
+gets its row the same day; [Backlog Review](Backlog-Review.md) checks that it did.
+
 ## 2. Sizes come from the record, not from hope
 
 - A **step** is the whole cycle: spec check, build, package tests, platform tests, the Definition of Done's sign-off, fixes, and the
@@ -47,4 +50,5 @@ The plan is a document, never a gate: it never stops a step, and a step is done 
 - **Charter:** the plan never changes scope; the charter and the owner's decisions do. A date can't overrule a gate.
 - **Intent Auto-Routing** decides what a request is; this protocol decides when it happens.
 - **QA Triage** decides a finding's priority; this protocol shows what that priority costs in days.
+- **Backlog Review** checks, on a schedule, that everything approved is in this plan and that done is true.
 - **Checkpoint digest** (Process Efficiencies): the day's plan update can ride in the same report.

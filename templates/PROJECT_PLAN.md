@@ -9,6 +9,7 @@ Kept by the Project Plan Tracking protocol (`docs/Project-Plan-Tracking.md`). Pr
 - Overnight: <long test runs, GUI suites>. Owner's hardware tests: <hold a merge / don't hold the next step>.
 - Dates past two weeks are rough (±30%).
 
+<!-- live -->
 ## Now (week of <date>)
 | Day | Work | Ends in | State |
 |---|---|---|---|
@@ -23,6 +24,8 @@ Kept by the Project Plan Tracking protocol (`docs/Project-Plan-Tracking.md`). Pr
 | Item | Needs first | Rough size | Asked |
 |---|---|---|---|
 | <request> | <spec, wireframe, decision> | <n days> | <date> |
+
+<!-- /live -->
 
 ## Changes
 | Date | What came in or slipped | Size | Queue now ends |
