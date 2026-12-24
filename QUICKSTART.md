@@ -6,3 +6,5 @@
 4. Don't write code before `specs/00-Charter/charter.md` and the eight files in `specs/00-Charter/standards/` exist, even in skeleton form.
 
 For the regulatory/compliance mapping (governance body, CISO, or examiner review), see `docs/Regulatory-Assessment.md` — not required to start building.
+
+Once building, two protocols govern the day-to-day: `docs/Intent-Auto-Routing-Protocol.md` (what a plain-language request sets in motion, by tier) and, for Full-tier builds with simulated squads, `docs/Parallel-Squad-Worktree-Orchestration.md` (parallel subagents in git worktrees, and parallel read-only reviewers).

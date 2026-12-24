@@ -18,6 +18,11 @@ This is a personal framework — Charter-Driven Development — not a specific e
 | Why this isn't just "adopt GitHub Spec Kit" | Part 5 |
 | Regulatory/compliance alignment and audit posture, for a governance body or CISO sign-off | A separate document — `docs/Regulatory-Assessment.md` — kept out of this file so a build session doesn't have to load it |
 | Deciding how much process to adopt right now — a legacy system, a small BRD-driven build, or a full squad-simulated program | Adoption Tiers: Lite and Full (below, before Part 0) |
+| How Claude decides what process a plain-language request needs (a copy fix, a new screen, a charter change) | `docs/Intent-Auto-Routing-Protocol.md` |
+| Running several squads' builds at once with parallel subagents in git worktrees, and the four reviewers in parallel | `docs/Parallel-Squad-Worktree-Orchestration.md` |
+| What happens to a bug or QA note that arrives mid-work, and how it is prioritized without derailing the step in progress | `docs/QA-Triage-Protocol.md`, with `templates/QA_BACKLOG.md` |
+| When the work will be done, and what each new request moves, by day | `docs/Project-Plan-Tracking.md`, with `templates/PROJECT_PLAN.md` and `/plan` |
+| When to ask the owner and when to apply a safe default and report it in a digest; unattended GUI runs; guardrail tests; layout checks; non-destructive data | `docs/Process-Efficiencies.md`, with `templates/CHECKPOINT_DIGEST.md` and `templates/DEVICE_SMOKE_CHECKLIST.md` |
 
 ---
 
@@ -50,7 +55,7 @@ Most teams should not start with the full squad-simulated, phase-sequenced, wire
 | **Squads** | None — one undivided capability list, one person or team doing all eight hats without formally naming them as separate "hats" | Simulated squads (Part 2), each with its own capability spec and gap log |
 | **Phase sequencing** | None, or ad hoc — build in the order that makes obvious sense | MVP-style phases with explicit in-scope/out-of-scope, a Definition of Done, and a demo script per phase |
 | **Wireframes** | Optional, lightweight — a short description of a screen is enough | Mandatory spec artifact (Part 4, UX) — a screen isn't built until its wireframe exists |
-| **Subagents** | None, or just `spec-reviewer` | `spec-reviewer` plus `privacy-auditor` and `architecture-reviewer` |
+| **Subagents** | None, or just `spec-reviewer` | `spec-reviewer` plus `privacy-auditor`, `architecture-reviewer` and `qa-verifier`, started together by `/dod-check` |
 | **Gap log** | One shared list for the whole build | One gap log per simulated squad |
 
 **`ai-model-standards.md` is tier-independent.** Whether a build is Lite or Full, the moment a capability ships a trained or fine-tuned model, that file gets filled in — additive status doesn't depend on which tier the rest of the build is running.
@@ -169,6 +174,16 @@ For a solo build, "propose and confirm" means: stop, name explicitly which simul
 
 Never implement more than one screen, endpoint, or capability in a single Claude-assisted pass without a Definition-of-Done checkpoint in between. This is the single biggest lesson carried forward from every build this framework is drawn from: a fast, capable Claude session drifting from its own spec is caught early by this pacing discipline, and caught expensively — or not at all — without it.
 
+### Routing requests, and running squads in parallel
+
+Five protocols put this discipline into day-to-day use. Each has a short version in `CLAUDE.md` and a full version in `docs/`:
+
+- **Natural-Language Intent Auto-Routing** (`docs/Intent-Auto-Routing-Protocol.md`) sorts every request into one of three tiers before anything is touched: Tier 1 (copy, polish, a bug inside one squad) is fixed in one pass with a failing-first test; Tier 2 (a new feature or screen) goes through `/new-capability`, `/spec-check`, `/build-capability` and `/dod-check`, pausing only for wireframe approval, a real architectural doubt, or cross-squad impact; Tier 3 (the charter, security or data classification, a shared contract) stops before any code until the owner approves an ADR or charter amendment. When in doubt, the higher tier wins.
+- **Parallel Squad Worktree Orchestration** (`docs/Parallel-Squad-Worktree-Orchestration.md`) says when one-capability-at-a-time can run as several squads at once: one subagent per squad in its own git worktree, at most four, only with approved specs, disjoint paths, no dependencies between tasks and no shared-contract change; shared contracts are built alone first; branches merge back one at a time in dependency order with tests after each. Its second case is `/dod-check`'s four read-only reviewers running in parallel.
+- **QA Triage & Pipeline Insertion** (`docs/QA-Triage-Protocol.md`) decides what happens to a finding that arrives mid-work: an active gate is never interrupted unless the finding loses data silently or blocks the step; each finding is classified P0 (next commit), P1 (the upcoming step that covers it, added to its acceptance criteria and gates) or P2 (backlog), sanitized against the project's naming, legal and architecture rules, and logged in `QA_BACKLOG.md` from `templates/QA_BACKLOG.md`; no P0 or P1 closes without a regression test that recreates it.
+- **Project Plan Tracking** (`docs/Project-Plan-Tracking.md`) keeps one plan by day, private to the project: sizes come from finished steps of the same kind, never from hope; each new request is routed, sized and placed, and the report that logs it says how far it moves the end of the queue; slips are written down with their reason; the plan never changes scope or shortens a gate. `/plan` does the daily update.
+- **Process Efficiencies** (`docs/Process-Efficiencies.md`) keeps a build moving without losing control of it. Tier A decisions (architecture, data migrations or deletions, pricing, security and legal rules, new wireframes) are always asked first. Tier B choices (low-risk wording, layout polish, test-harness changes) take the safest charter-compliant option and are listed together in one checkpoint digest. GUI suites start with a preflight for system dialogs and run in a scheduled window, with the display kept awake only for the run. Guardrail tests scan strings, licences, storage paths and architecture rules on every commit. Every new or changed view gets a no-overlap frame check, plus a 5-minute device smoke pass after each UI milestone. Imports, migrations and template edits copy first and never overwrite silently.
+
 ---
 
 ## Part 3 — Folder Structure and Tooling
@@ -185,10 +200,26 @@ Never implement more than one screen, endpoint, or capability in a single Claude
       new-capability.md              <- scaffold a brand-new capability consistently
       adr.md                         <- record an architecture decision when one is made
       build-capability.md            <- one screen/endpoint/flow per pass
+      plan.md                        <- the daily plan update, or a new request placed in it
     agents/
       spec-reviewer.md                <- independent audit of finished work against specs/
       architecture-reviewer.md        <- EA signature, operationalized: new resource/service/data-flow review
       privacy-auditor.md              <- Security signature, operationalized: persistence/sync/integration review
+      qa-verifier.md                  <- QA/Verification signature, operationalized: the only reviewer that builds and runs tests
+  docs/
+    Intent-Auto-Routing-Protocol.md          <- which tier a plain-language request is, and what each tier does
+    Parallel-Squad-Worktree-Orchestration.md <- parallel squad subagents in worktrees; parallel read-only reviewers
+    QA-Triage-Protocol.md                    <- what happens to a finding that arrives mid-work: P0, P1, P2
+    Process-Efficiencies.md                  <- Tier A / Tier B and the checkpoint digest; four more process rules
+    Project-Plan-Tracking.md                 <- the plan by day, and what each new request moves
+  templates/
+    README.md                                <- the template index
+    QA_BACKLOG.md                            <- starter QA backlog table
+    PROJECT_PLAN.md                          <- the plan by day: now, next, waiting, changes
+    CHECKPOINT_DIGEST.md                     <- the Tier B choices made in a step, in one list
+    DEVICE_SMOKE_CHECKLIST.md                <- the 5-minute real-device pass after a UI milestone
+  scripts/
+    gui-preflight.swift                      <- finds a system dialog before an unattended GUI test run (macOS)
   specs/
     00-Charter/
       charter.md
@@ -616,12 +647,8 @@ That's the specific gap this process fills. The Charter and its eight standards 
 
 ## Next steps for this repository specifically
 
-This README is the complete specification for Charter-Driven Development. What doesn't exist yet, and is the actual work of the next session:
+This README is the complete specification for Charter-Driven Development. The commands, the four agents, the charter and the standards templates are complete and generic, and the two operating protocols are written. What remains is per-project:
 
-- `.claude/commands/*.md` — currently stubs. Each needs real implementation matching its one-line description in Part 3.1.
-- `.claude/agents/*.md` — currently stubs. Each needs a real system prompt matching its role in Part 1.
-- `specs/00-Charter/standards/*.md` — the eight skeletons from Part 4, plus the additive `ai-model-standards.md`, copied in as literal starting templates (not filled in for any specific project yet — this repo is the template, not an instance of it).
-- `specs/00-Charter/charter.md` — a template non-negotiables file, structured but empty, ready for a new project to fill in at Part 0 step 3.
-- The remaining `specs/` subfolders (01 through 07) — placeholder READMEs exist; real per-project content gets written when someone runs Part 0 against an actual system, not in this template repo itself.
+- The `specs/` subfolders 01 through 07 hold placeholder READMEs; real content gets written when someone runs Part 0 against an actual system, not in this template repo itself.
 
-Open a new Claude Code session in this folder and point it at this README plus the `Next steps` list above to build the rest out.
+**Status:** the commands, the four agents (including `qa-verifier`), the charter and the standards templates now carry complete, generic, fill-in-the-blanks content, and the two operating protocols are in `docs/Intent-Auto-Routing-Protocol.md` and `docs/Parallel-Squad-Worktree-Orchestration.md`. They are ready to copy into a new project per the Adoption Checklist.
