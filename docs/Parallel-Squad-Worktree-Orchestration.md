@@ -72,7 +72,7 @@ The session that started the squads:
 
 1. Reviews each squad's diff against its spec and its paths. A write outside the squad's paths is rejected, not merged.
 2. Merges the branches into its own feature branch **one at a time, in dependency order**: the lowest module first, then downward in the module order the charter sets.
-3. Runs the package or full test suite **after each merge**, and stops at the first failure.
+3. Runs the package or full test suite **after each merge**, and stops at the first failure. Only the merge stops: one squad chases it, the others continue from the last green commit ([Keeping Work Moving](Keeping-Work-Moving.md) §1–2).
 4. **A conflict in a shared contract means the split was wrong.** Stop merging, and do the rest in order, one at a time.
 5. Runs the end-of-round suites (the ones too heavy for parallel runs), then `/dod-check` for each capability.
 

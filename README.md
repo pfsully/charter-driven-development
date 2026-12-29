@@ -24,6 +24,7 @@ This is a personal framework — Charter-Driven Development — not a specific e
 | When the work will be done, and what each new request moves, by day | `docs/Project-Plan-Tracking.md`, with `templates/PROJECT_PLAN.md` and `/plan` |
 | Whether anything the owner asked for or approved has fallen out of the plan, checked on a schedule | `docs/Backlog-Review.md`, with `scripts/backlog-check.py`, `templates/BACKLOG_REVIEW.md` and `/backlog-review` |
 | When to ask the owner and when to apply a safe default and report it in a digest; unattended GUI runs; guardrail tests; layout checks; non-destructive data | `docs/Process-Efficiencies.md`, with `templates/CHECKPOINT_DIGEST.md` and `templates/DEVICE_SMOKE_CHECKLIST.md` |
+| How to stop one failure, or one unanswered prompt, from idling a whole build, especially overnight | `docs/Keeping-Work-Moving.md`, with `scripts/idle-check.py`, `templates/lanes.json` and `templates/AWAY_CHECKLIST.md` |
 
 ---
 
@@ -177,7 +178,7 @@ Never implement more than one screen, endpoint, or capability in a single Claude
 
 ### Routing requests, and running squads in parallel
 
-Six protocols put this discipline into day-to-day use. Each has a short version in `CLAUDE.md` and a full version in `docs/`:
+Seven protocols put this discipline into day-to-day use. Each has a short version in `CLAUDE.md` and a full version in `docs/`:
 
 - **Natural-Language Intent Auto-Routing** (`docs/Intent-Auto-Routing-Protocol.md`) sorts every request into one of three tiers before anything is touched: Tier 1 (copy, polish, a bug inside one squad) is fixed in one pass with a failing-first test; Tier 2 (a new feature or screen) goes through `/new-capability`, `/spec-check`, `/build-capability` and `/dod-check`, pausing only for wireframe approval, a real architectural doubt, or cross-squad impact; Tier 3 (the charter, security or data classification, a shared contract) stops before any code until the owner approves an ADR or charter amendment. When in doubt, the higher tier wins.
 - **Parallel Squad Worktree Orchestration** (`docs/Parallel-Squad-Worktree-Orchestration.md`) says when one-capability-at-a-time can run as several squads at once: one subagent per squad in its own git worktree, at most four, only with approved specs, disjoint paths, no dependencies between tasks and no shared-contract change; shared contracts are built alone first; branches merge back one at a time in dependency order with tests after each. Its second case is `/dod-check`'s four read-only reviewers running in parallel.
@@ -185,6 +186,7 @@ Six protocols put this discipline into day-to-day use. Each has a short version 
 - **Project Plan Tracking** (`docs/Project-Plan-Tracking.md`) keeps one plan by day, private to the project: sizes come from finished steps of the same kind, never from hope; each new request is routed, sized and placed, and the report that logs it says how far it moves the end of the queue; slips are written down with their reason; the plan never changes scope or shortens a gate. `/plan` does the daily update.
 - **Backlog Review** (`docs/Backlog-Review.md`) looks between the other protocols, on a schedule, for work that was approved and never scheduled, scheduled into a step that closed without it, or called done without proof. A script compares every approved spec with the live plan each day; an independent `backlog-reviewer` traces the owner's own requests forward to the code each week and before a milestone. It reads and reports; only the owner drops an item.
 - **Process Efficiencies** (`docs/Process-Efficiencies.md`) keeps a build moving without losing control of it. Tier A decisions (architecture, data migrations or deletions, pricing, security and legal rules, new wireframes) are always asked first. Tier B choices (low-risk wording, layout polish, test-harness changes) take the safest charter-compliant option and are listed together in one checkpoint digest. GUI suites start with a preflight for system dialogs and run in a scheduled window, with the display kept awake only for the run. Guardrail tests scan strings, licences, storage paths and architecture rules on every commit. Every new or changed view gets a no-overlap frame check, plus a 5-minute device smoke pass after each UI milestone. Imports, migrations and template edits copy first and never overwrite silently.
+- **Keeping Work Moving** (`docs/Keeping-Work-Moving.md`) limits what one problem can cost. A failed test holds only the delivery it guards while the other lanes continue; a cause not found in an hour means a build without the suspect change starts its full tests; finished work merges in small batches; a scheduled script reports any lane that has gone quiet; and everything the owner must approve or do by hand is rehearsed and asked before they leave. No test is removed or loosened.
 
 ---
 
@@ -217,6 +219,7 @@ Six protocols put this discipline into day-to-day use. Each has a short version 
     Process-Efficiencies.md                  <- Tier A / Tier B and the checkpoint digest; four more process rules
     Project-Plan-Tracking.md                 <- the plan by day, and what each new request moves
     Backlog-Review.md                        <- the scheduled check that nothing approved is missing from the plan
+    Keeping-Work-Moving.md                   <- limits on what one failure, or one prompt, can hold up
   templates/
     README.md                                <- the template index
     QA_BACKLOG.md                            <- starter QA backlog table
@@ -224,8 +227,11 @@ Six protocols put this discipline into day-to-day use. Each has a short version 
     BACKLOG_REVIEW.md                        <- open findings, what is verified, when it was last reviewed
     CHECKPOINT_DIGEST.md                     <- the Tier B choices made in a step, in one list
     DEVICE_SMOKE_CHECKLIST.md                <- the 5-minute real-device pass after a UI milestone
+    AWAY_CHECKLIST.md                        <- every approval and hands-on step, asked before the owner leaves
+    lanes.json                               <- the lanes of work the idle alarm watches
   scripts/
     backlog-check.py                         <- lists approved specs the live plan does not name (test: test_backlog_check.py)
+    idle-check.py                            <- reports a lane of work that has gone quiet (test: test_idle_check.py)
     gui-preflight.swift                      <- finds a system dialog before an unattended GUI test run (macOS)
   specs/
     00-Charter/

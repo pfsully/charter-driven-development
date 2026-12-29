@@ -86,6 +86,21 @@ Approved isn't scheduled, and scheduled isn't built. Full protocol: `docs/Backlo
 - **Closing a step or module** first re-places every open row that names it.
 - The review reads and reports. Only the owner drops an item; only the plan's keeper edits the plan.
 
+## Keeping work moving
+
+Full protocol: `docs/Keeping-Work-Moving.md`. No rule here removes, shortens or loosens a test.
+
+- **One failure stops one thing:** a red test holds the delivery it guards. One lane chases it; the others continue from the last green
+  commit, unless data is being lost or a shared contract is broken.
+- **One hour to find the cause:** after that, a candidate without the suspect change starts its full tests at once, and the report names
+  what was left out.
+- **Merge small:** finished work joins the integration branch within hours, one to three changes at a time, tested after each batch.
+- **Idle alarm:** `scripts/idle-check.py` runs every 30 minutes on its own schedule. When it reports a lane, find out why and restart it
+  or give it the next approved work. A quiet gate that is still running is never stopped.
+- **No surprise steps for the owner:** before they leave, rehearse the run and ask for every approval and hands-on step in one message
+  (`templates/AWAY_CHECKLIST.md`). Silence is never a yes.
+- **Morning report:** what was finished, what was delivered, what was left out, and the idle time from the record.
+
 ## Never
 
 (In a real project, copy the charter's Never list here. Typical entries: weaken, skip or loosen a test; build a screen whose wireframe the owner hasn't approved; merge into the default branch, force-push, or open a pull request unless the owner asks; hand-edit a generated file.)

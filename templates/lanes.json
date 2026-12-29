@@ -1,0 +1,7 @@
+{
+  "lanes": [
+    {"name": "build", "state": "working", "watch": ["../<build-worktree>"]},
+    {"name": "tests", "state": "working", "watch": ["<logs>/test-run.log"]},
+    {"name": "design", "state": "waiting", "waiting_on": "<what it needs, from whom, and since when>", "watch": ["specs"]}
+  ]
+}

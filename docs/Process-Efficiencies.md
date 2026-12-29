@@ -41,6 +41,8 @@ They map onto [intent auto-routing](Intent-Auto-Routing-Protocol.md)'s tiers:
   whenever the machine is otherwise idle. Fast tests still run on every change.
 - **Nothing else runs during a timing gate.** No compiling or testing in another checkout or worktree: competing load makes
   timing tests fail for reasons that have nothing to do with the code.
+- **Rehearse what runs while the owner is away,** and ask for every approval it could need before they leave:
+  [Keeping Work Moving](Keeping-Work-Moving.md) §5.
 
 ## 3. Guardrail tests on every commit, from day one
 

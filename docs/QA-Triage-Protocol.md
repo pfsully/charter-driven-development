@@ -8,6 +8,8 @@ happens to each one, so a finding is neither lost nor allowed to derail the step
 A test suite that is running, or a Definition-of-Done sign-off in progress, finishes first. Stop it only if the finding causes silent
 data loss or blocks the step in hand (a crash, a build that can't complete). Everything else is logged and routed.
 
+A failing test holds the delivery it guards, not every line of work: see [Keeping Work Moving](Keeping-Work-Moving.md) §1.
+
 ## 2. Classify every finding
 
 | Priority | What it is | Where it goes |

@@ -4,8 +4,10 @@ Starter files to copy into a project when it needs them. Each is generic: fill i
 
 | Template | Copy to | Use it for |
 |---|---|---|
+| [AWAY_CHECKLIST.md](AWAY_CHECKLIST.md) | The message sent before the owner leaves | Every approval and hands-on step an unattended run needs ([Keeping Work Moving](../docs/Keeping-Work-Moving.md) §5) |
 | [BACKLOG_REVIEW.md](BACKLOG_REVIEW.md) | `BACKLOG_REVIEW.md`, kept private with the project | Open findings from the backlog review, and what is already verified ([Backlog Review](../docs/Backlog-Review.md)) |
 | [CHECKPOINT_DIGEST.md](CHECKPOINT_DIGEST.md) | The step's report, or wherever reports are kept | The Tier B choices made in a step, listed together for the owner ([Process Efficiencies](../docs/Process-Efficiencies.md) §1) |
 | [DEVICE_SMOKE_CHECKLIST.md](DEVICE_SMOKE_CHECKLIST.md) | The project's runbook | The 5-minute real-device pass after each UI milestone (§4) |
+| [lanes.json](lanes.json) | `lanes.json`, kept private with the project | The lanes of work the idle alarm watches ([Keeping Work Moving](../docs/Keeping-Work-Moving.md) §4) |
 | [PROJECT_PLAN.md](PROJECT_PLAN.md) | `PROJECT_PLAN.md`, kept private with the project | The plan by day, and what each new request moves ([Project Plan Tracking](../docs/Project-Plan-Tracking.md)) |
 | [QA_BACKLOG.md](QA_BACKLOG.md) | `QA_BACKLOG.md` (or wherever the charter keeps it) | Findings sorted by the [QA Triage & Pipeline Insertion Protocol](../docs/QA-Triage-Protocol.md) |
