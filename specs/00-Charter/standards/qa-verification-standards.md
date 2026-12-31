@@ -40,10 +40,20 @@ Never weaken, skip or delete a test, or loosen a tolerance, to make it pass. If 
 1. **Every change:** the owning squad's module tests.
 2. **Before a commit is called done:** the full suite and clean builds.
 3. **Before a phase is done:** <slow, end-to-end or performance suites>.
-4. **Before a release:** <the owner's own check on real devices or environments>.
+4. **Before a UAT release:** the full suite on that exact build, no critical finding, and the owner's yes to the UAT report.
+5. **Before a production release:** everything passes, <the owner's own check on real devices or environments>, and the release sign-off.
+
+Levels 4 and 5 follow `docs/Release-Testing.md`.
 
 ### QA-6 Sharing one machine
 Suites that need exclusive resources (<devices, ports, simulators, screens>) run one at a time, by one agent alone, at the end.
+
+### QA-8 What is critical here
+Agreed before the first UAT build (`docs/Release-Testing.md` §2). A critical finding blocks both kinds of release.
+- **Always critical:** lost, changed or exposed data; a crash or freeze; a safety, security, privacy, payment or legal fault; a user left stuck; anything unexplained.
+- **Critical in this product:** <the 3 to 5 things users come for, each with its measurable limit>
+- **Can wait during UAT:** <examples from this product>
+- **UAT ends after:** <N> days of real use with no new critical finding.
 
 ## Testing personas
 (Which personas in `specs/05-Test-Data-Strategy/testing-personas.md`

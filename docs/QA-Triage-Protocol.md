@@ -18,6 +18,9 @@ A failing test holds the delivery it guards, not every line of work: see [Keepin
 | **P1** | A feature or UX gap that an upcoming step already covers | Added to that step's acceptance criteria and gates, so it is built and verified there |
 | **P2** | A non-blocking improvement | The backlog, without widening the scope of the step in hand |
 
+Priority says when a finding is fixed. Whether a build can go out with it is a separate question: see
+[Release Testing](Release-Testing.md) §2.
+
 When a finding fits two, take the higher. When it is unclear which step covers a P1, ask the owner.
 
 ## 3. Sanitize before logging

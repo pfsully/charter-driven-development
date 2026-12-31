@@ -17,6 +17,7 @@ title: Home
 .cdd-icon-badge svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 
 .cdd-guarantees{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin:1.5rem 0 2rem;}
+.cdd-two{grid-template-columns:repeat(2,1fr);}
 .cdd-guarantee-card{background:#fff;border:1px solid var(--cdd-border);border-radius:12px;padding:1.5rem;box-shadow:0 2px 10px rgba(21,87,153,.06);transition:transform .15s ease,box-shadow .15s ease;}
 .cdd-guarantee-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(21,87,153,.12);}
 .cdd-guarantee-card .cdd-icon-badge{margin-bottom:.9rem;}
@@ -52,7 +53,7 @@ title: Home
 .cdd-wf-step p{margin:0;font-size:.78rem;color:var(--cdd-text);}
 
 @media (max-width:900px){
-  .cdd-guarantees{grid-template-columns:1fr;}
+  .cdd-guarantees,.cdd-two{grid-template-columns:1fr;}
   .cdd-functions-grid{grid-template-columns:repeat(2,1fr);}
   .cdd-workflow{grid-template-columns:repeat(2,1fr);}
   .cdd-ea-card{flex-direction:column;text-align:center;}
@@ -220,6 +221,25 @@ Enterprise Architecture & Governance is the one asymmetry: it convenes the other
   </div>
 </div>
 
+## Two releases, two bars
+
+A build for people who agreed to test isn't held to the same bar as a release to people who didn't. Both run every test, and neither ships with a critical problem.
+
+<div class="cdd-guarantees cdd-two">
+  <div class="cdd-guarantee-card">
+    <div class="cdd-icon-badge"><svg><use href="#i-magnifier-check" xlink:href="#i-magnifier-check"/></svg></div>
+    <h4>UAT release</h4>
+    <p>For the owner and invited testers. Small known problems are allowed, once the owner has read what each one looks like and said yes for that build.</p>
+  </div>
+  <div class="cdd-guarantee-card">
+    <div class="cdd-icon-badge"><svg><use href="#i-circle-check" xlink:href="#i-circle-check"/></svg></div>
+    <h4>Production release</h4>
+    <p>For everyone. No failing tests, a clean install and an upgrade proved with realistic data, and all eight functions signed.</p>
+  </div>
+</div>
+
+[How release testing works](release-testing.html)
+
 ## Lite or Full
 
 Lite and Full aren't two products — they're the same eight-function spine at two different amounts of ceremony on top. Most teams should start Lite.
@@ -247,6 +267,7 @@ CDD's Definition of Done and standards files map to real control frameworks — 
 
 - [Quick Start](quickstart.html) — the four steps to kick off a new build
 - [Full framework document (README)](https://github.com/pfsully/charter-driven-development#readme) — Executive Summary, adoption tiers, folder structure, and all five parts
+- [Release Testing](release-testing.html) — what a UAT build and a production release each have to pass
 - [Regulatory Assessment](https://github.com/pfsully/charter-driven-development/blob/main/docs/Regulatory-Assessment.md)
 - [Cross-Model Verification](https://github.com/pfsully/charter-driven-development/blob/main/docs/Cross-Model-Verification.md)
 - [Spec templates](https://github.com/pfsully/charter-driven-development/tree/main/specs) — the eight-file standards skeleton (plus the additive `ai-model-standards.md`), ready to fill in

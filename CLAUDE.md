@@ -101,6 +101,18 @@ Full protocol: `docs/Keeping-Work-Moving.md`. No rule here removes, shortens or 
   (`templates/AWAY_CHECKLIST.md`). Silence is never a yes.
 - **Morning report:** what was finished, what was delivered, what was left out, and the idle time from the record.
 
+## Release testing
+
+Full protocol: `docs/Release-Testing.md`. No test is removed, skipped or loosened for either kind of release.
+
+- **Sort first:** every open finding and failing test is **critical** or **live with it**, using the list in `qa-verification-standards.md`.
+  Unexplained is critical. So is anything that fits both, until the owner moves it. Data loss, security, privacy and safety never move.
+- **UAT release:** full suites on that exact build, no critical findings, data backed up, and a report (`templates/UAT_REPORT.md`) saying what
+  the user would see. The owner's yes covers that list on that build only.
+- **Production release:** every suite passes with nothing excepted, clean install and upgrade proved, eight signatures, and the owner's
+  sign-off (`templates/RELEASE_SIGNOFF.md`). Any change makes a new candidate.
+- **A bug found by hand** gets an automated test that fails without the fix.
+
 ## Never
 
 (In a real project, copy the charter's Never list here. Typical entries: weaken, skip or loosen a test; build a screen whose wireframe the owner hasn't approved; merge into the default branch, force-push, or open a pull request unless the owner asks; hand-edit a generated file.)

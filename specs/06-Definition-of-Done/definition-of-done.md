@@ -21,6 +21,9 @@ Before any change is considered complete, confirm:
 - [ ] Testing personas: the suites of every persona this change touches
       pass, and the launch-gate persona's suite passes on real target
       hardware before a release (testing-personas.md)
+- [ ] Release (only when this change ships to users): the production
+      sign-off is complete, with no failing test and no critical finding
+      (docs/Release-Testing.md §5)
 - [ ] Engineering: follows required patterns and non-functional
       requirements (dev-standards.md)
 - [ ] The gap log reflects the current, real state — not the intended

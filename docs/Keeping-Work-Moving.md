@@ -10,7 +10,8 @@ A **lane** is one line of work with its own session, subagent or machine: a buil
 
 ## 1. One failure stops one thing
 
-- A failed test holds **the delivery it guards** (the install, release or merge that needs it green) and nothing else.
+- A failed test holds **the delivery it guards** (the install, release or merge that needs it green) and nothing else. One exception: a UAT
+  build may go out with a small known failure that the owner has accepted for that build ([Release Testing](Release-Testing.md) §2–3).
 - **One lane chases it.** The finding is logged and classified by [QA Triage](QA-Triage-Protocol.md), and the lane that owns it is
   named. The other lanes carry on with the next approved work.
 - Other lanes branch from the **last green commit**, never from the red one, so they don't inherit the failure.
@@ -23,7 +24,8 @@ The clock starts when the failure is first seen. At one hour without a **proven*
 
 1. **Take the suspect out.** Build a delivery candidate from the last green commit plus the finished work, without the suspect change.
    With no clear suspect, add the finished changes back in halves until the failure returns.
-2. **Start its full tests right away.** The same suites, the same limits. A candidate is delivered only when they pass.
+2. **Start its full tests right away.** The same suites, the same limits. A candidate is delivered only when they pass, with the
+   same UAT exception as rule 1.
 3. **Keep chasing on the side.** The suspect change stays on its own branch with its finding open, and joins a later delivery once it
    is fixed and has its regression test.
 4. **Say what was left out,** by name, in the next report.
