@@ -223,7 +223,7 @@ Enterprise Architecture & Governance is the one asymmetry: it convenes the other
 
 ## Two releases, two bars
 
-A build for people who agreed to test isn't held to the same bar as a release to people who didn't. Both run every test, and neither ships with a critical problem.
+A build for people who agreed to test isn't held to the same bar as a release to people who didn't. Neither ships with a critical problem.
 
 <div class="cdd-guarantees cdd-two">
   <div class="cdd-guarantee-card">
@@ -234,7 +234,7 @@ A build for people who agreed to test isn't held to the same bar as a release to
   <div class="cdd-guarantee-card">
     <div class="cdd-icon-badge"><svg><use href="#i-circle-check" xlink:href="#i-circle-check"/></svg></div>
     <h4>Production release</h4>
-    <p>For everyone. No failing tests, a clean install and an upgrade proved with realistic data, and all eight functions signed.</p>
+    <p>For everyone. Every test run and passing, a clean install and an upgrade proved with realistic data, and all eight functions signed.</p>
   </div>
 </div>
 

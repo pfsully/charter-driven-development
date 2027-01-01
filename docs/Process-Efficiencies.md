@@ -51,7 +51,8 @@ They map onto [intent auto-routing](Intent-Auto-Routing-Protocol.md)'s tiers:
   - bundled assets for a recorded licence;
   - storage paths, so files are written only where the charter says;
   - the architecture rules (forbidden imports, threading and real-time constraints, module boundaries).
-- Run that set before every commit (one script, or a pre-commit hook). The full suite still runs once per step.
+- Run that set before every commit (one script, or a pre-commit hook). The full suite runs on the schedule
+  in [Release Testing](Release-Testing.md) §7.
 - When the charter gains a rule that a scan can check, the scan is added in the same change, so the rule can't drift.
 
 ## 4. Layout assertions and a real-device smoke pass

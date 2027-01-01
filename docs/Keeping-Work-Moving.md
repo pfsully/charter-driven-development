@@ -24,8 +24,8 @@ The clock starts when the failure is first seen. At one hour without a **proven*
 
 1. **Take the suspect out.** Build a delivery candidate from the last green commit plus the finished work, without the suspect change.
    With no clear suspect, add the finished changes back in halves until the failure returns.
-2. **Start its full tests right away.** The same suites, the same limits. A candidate is delivered only when they pass, with the
-   same UAT exception as rule 1.
+2. **Start its full tests right away.** The same suites, the same limits. A candidate is delivered only when they pass. The
+   UAT rules in [Release Testing](Release-Testing.md) §3 apply here too.
 3. **Keep chasing on the side.** The suspect change stays on its own branch with its finding open, and joins a later delivery once it
    is fixed and has its regression test.
 4. **Say what was left out,** by name, in the next report.

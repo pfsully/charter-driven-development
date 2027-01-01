@@ -7,7 +7,7 @@ and its result, a recording, or a name and date. "Not checked" is honest, and it
 
 | # | Check | Result | Evidence |
 |---|---|---|---|
-| 1 | Every suite passes on this commit, nothing excepted | <pass / fail / not checked> | |
+| 1 | Every suite passes on this commit, nothing excepted | <pass / fail / not checked> | <passed / ran / expected, per suite> |
 | 2 | No critical finding is open | | |
 | 3 | Every other open finding is accepted below | | |
 | 4 | Launch-gate persona's suite passes on real hardware | | <device, OS version> |

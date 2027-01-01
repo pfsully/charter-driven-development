@@ -4,7 +4,7 @@ One per build, before anyone installs it (`docs/Release-Testing.md` §3). Privat
 to install, not debugging.
 
 **Verdict:** <ready to install | ready if you can live with the list below | not ready, because …>
-**Commit:** <hash> · **Full suites run on it:** <date, passed / total> · **Backup made and opened:** <yes, where | no>
+**Commit:** <hash> · **Full run on this commit:** <yes: date, passed / ran / expected | NO: last full run <date, commit>, targeted tests since then <passed / ran / expected>> · **Backup made and opened:** <yes, where | no>
 
 ## Critical (must be empty to install)
 <None, or what it is and what happens next>
@@ -18,7 +18,7 @@ to install, not debugging.
 - <feature, and where to find it>
 
 ## Not tested
-- <what, and why>
+- <what, and why. Include any suite that should have run and did not>
 
 ## Fixed since the last build
 - QA-<n>: <what no longer happens>

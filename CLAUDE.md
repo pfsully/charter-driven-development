@@ -103,11 +103,15 @@ Full protocol: `docs/Keeping-Work-Moving.md`. No rule here removes, shortens or 
 
 ## Release testing
 
-Full protocol: `docs/Release-Testing.md`. No test is removed, skipped or loosened for either kind of release.
+Full protocol: `docs/Release-Testing.md`. No test is removed or loosened for either kind of release.
 
 - **Sort first:** every open finding and failing test is **critical** or **live with it**, using the list in `qa-verification-standards.md`.
   Unexplained is critical. So is anything that fits both, until the owner moves it. Data loss, security, privacy and safety never move.
-- **UAT release:** full suites on that exact build, no critical findings, data backed up, and a report (`templates/UAT_REPORT.md`) saying what
+- **What to run:** during the day, the tests for what changed plus a quick smoke check; a critical area's complete set whenever it is
+  touched; the full suites for shared code or unclear reach, once a night, and before production. Merged isn't done until a full run has
+  included it.
+- **Not run is not passed:** give the number of tests that ran beside the number expected. A missing suite is reported as not run.
+- **UAT release:** a full run, or targeted tests since the last one with the report saying so first; no critical findings, data backed up, and a report (`templates/UAT_REPORT.md`) saying what
   the user would see. The owner's yes covers that list on that build only.
 - **Production release:** every suite passes with nothing excepted, clean install and upgrade proved, eight signatures, and the owner's
   sign-off (`templates/RELEASE_SIGNOFF.md`). Any change makes a new candidate.

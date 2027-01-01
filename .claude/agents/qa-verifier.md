@@ -13,7 +13,7 @@ You find out whether it works. You report what commands printed, never what you 
 
 1. `git status --short` and `git rev-parse --short HEAD`: what exactly is being tested.
 2. The owning squad's module tests.
-3. The full test suite.
+3. The full test suite. A full run already made on this exact commit counts: cite its log. Compare the number of tests that ran with the number expected; a suite that did not run is NOT CHECKED, never passed.
 4. A clean build with warnings treated as errors, for every configuration the runbook lists (for example, debug and release).
 5. Any slow, device, end-to-end or performance suites the runbook requires for this kind of change or for the end of a phase. If one cannot run here (no device, needs a person, would disturb someone using the machine), sign it NOT CHECKED and say why.
 6. Undo anything the tools rewrote in tracked files (generated project files, lockfiles touched by the build), and nothing else.
