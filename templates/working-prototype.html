@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Time-off requests prototype</title>
+<meta name="claude:search" content="A working prototype of a small web app where a manager approves or declines time-off requests. Search and filter the list, see who clashes on a month strip, give a reason, undo, and preview the email. A label says it is a prototype, a switch shows the first release or the later version, and a table says what is real and what is a stand-in.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  WORKING PROTOTYPE: a worked example and a starter. How to use one: docs/Working-Prototypes.md.
+  To make your own, copy this file to specs/03-User-Experience/prototypes/<screen>-prototype.html, then:
+    1. Rewrite the facts in the "prototype-facts" block. The label, the switch and the table below are all drawn from them.
+    2. Replace what is inside <main>, its styles and its script. Put data-part="<id>" on every control or group of controls, with the
+       same id in the facts. Put data-prototype-tool on anything that only helps people test.
+    3. Leave the parts marked SHELL alone.
+    4. Run: python3 scripts/prototype-check.py <your file>, then open it where people will use it, and try every part.
+-->
+<script type="application/json" id="prototype-facts">
+{
+  "name": "Time-off requests",
+  "version": 1,
+  "date": "2027-01-01",
+  "status": "draft",
+  "question": "Can a manager clear the morning’s requests without opening each one?",
+  "runs_in": "this web page",
+  "first_release": "the first release",
+  "wireframe": "specs/03-User-Experience/wireframes/time-off-requests.md",
+  "parts": [
+    {"id": "find", "name": "Search and filter", "prototype": "as-designed", "first_release": "same", "note": ""},
+    {"id": "requests", "name": "The list of requests", "prototype": "stand-in", "first_release": "different", "note": "Made-up people and dates, kept until you reload. The product reads the real requests and saves each decision"},
+    {"id": "decide", "name": "Approve, and decline with a reason", "prototype": "as-designed", "first_release": "same", "note": "Approving someone updates the clashes on everyone else’s request"},
+    {"id": "undo", "name": "Undo", "prototype": "as-designed", "first_release": "same", "note": "Goes back one decision at a time"},
+    {"id": "email", "name": "The email to the employee", "prototype": "stand-in", "first_release": "different", "note": "Shown here, never sent. The product sends it"},
+    {"id": "bulk", "name": "Approve all without a clash", "prototype": "as-designed", "first_release": "dimmed", "note": "On screen from the start, working later"},
+    {"id": "keys", "name": "Keyboard shortcuts", "prototype": "as-designed", "first_release": "absent", "note": "Planned for a later version"}
+  ],
+  "pictures_only": [],
+  "cannot_show": [
+    "How fast it is with the company’s real server and data",
+    "Signing in, and who is allowed to see whose requests",
+    "Two managers deciding the same request at the same time"
+  ],
+  "try": [
+    "Clear the requests that don’t clash with anyone.",
+    "Two people want the same days. Approve one and turn the other down.",
+    "You approved the wrong person. Put it right.",
+    "Use the testing menu to see it with 300 requests, and find Tomas Reyes 12."
+  ]
+}
+</script>
+<style>
+/* SHELL: the label, the switch and the facts. */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:#fff;color:#1c1a19;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1463d8;outline-offset:3px}
+#prototype-bar{position:sticky;top:0;z-index:1000;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 16px;background:#ffd60a;color:#1c1a19}
+#prototype-bar p{margin:0;flex:1 1 230px;line-height:1.3}
+#prototype-bar p span{display:block;font-size:14px}
+#prototype-bar [role=group]{display:flex;border:2px solid #1c1a19;border-radius:10px;overflow:hidden}
+#prototype-bar button{min-height:44px;padding:0 14px;border:0;background:none;font-weight:600;font-size:15px;cursor:pointer}
+#prototype-bar [aria-pressed=true]{background:#1c1a19;color:#fff}
+#prototype-bar #prototype-more{text-decoration:underline;text-underline-offset:3px;padding:0 4px}
+body[data-view=later] #prototype-bar{background:#c9b6ff}
+.prototype-dimmed{opacity:.4}
+[data-prototype-tool]{border:2px dashed currentColor!important}
+#prototype-info{padding:32px max(16px,calc(50vw - 520px)) 56px;scroll-margin-top:110px}
+#prototype-info h2{font-size:26px;line-height:1.15;margin:0 0 8px}
+#prototype-info h3{font-size:18px;margin:28px 0 6px}
+#prototype-info p{margin:0 0 12px;max-width:68ch}
+#prototype-info li{margin:4px 0;max-width:68ch}
+#prototype-info table{width:100%;border-collapse:collapse}
+#prototype-info th,#prototype-info td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #d8d4d0}
+#prototype-info td small{display:block;font-size:14px;color:#5b5551}
+#prototype-info textarea{display:block;width:100%;min-height:120px;padding:12px;border:2px solid #1c1a19;border-radius:10px;font-size:16px;background:#fff}
+#prototype-info .copy{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#1c1a19;color:#fff;font-weight:600;cursor:pointer}
+@media(max-width:560px){#prototype-info table{font-size:14px}}
+</style>
+<style>
+/* THE PROTOTYPE: replace from here. */
+main{background:#dff1f7;color:#06222e;padding:24px max(16px,calc(50vw - 560px)) 0;min-height:80vh;display:flex;flex-direction:column}
+main header{display:flex;flex-wrap:wrap;align-items:end;gap:12px 20px;margin-bottom:18px}
+main h1{margin:0;flex:1 1 260px;font-size:34px;line-height:1.1;letter-spacing:-.01em}
+main h1 small{display:block;margin-top:6px;font-size:16px;font-weight:400;letter-spacing:0}
+main button,main input,main select{min-height:44px;border:1.5px solid #06222e;border-radius:8px;padding:0 14px;background:#fff;font-size:16px}
+main button{font-weight:600;cursor:pointer}
+main button.main{background:#06222e;color:#fff}
+.find{display:flex;flex-wrap:wrap;gap:10px}.find input{width:190px}
+#list{list-style:none;margin:0;padding:0;background:#fff;border-radius:12px;overflow:hidden}
+#list li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) auto;gap:8px 24px;align-items:center;padding:14px 18px;border-bottom:1px solid #cfe2ea}
+#list li.here{box-shadow:inset 0 0 0 3px #1463d8}
+#list b{display:block;font-size:18px}
+#list .when{font-size:15px}
+.month{display:grid;grid-template-columns:repeat(28,1fr);gap:2px;height:20px}
+.month i{background:#e4eef2;border-radius:2px}.month .end{opacity:.45}.month .off{background:#06222e;opacity:1}.month .both{background:#d6246b;opacity:1}.month .other{background:#f3a9c5;opacity:1}
+.clash{margin:5px 0 0;font-size:15px}.clash.yes{color:#a8124d;font-weight:600}
+.act{display:flex;gap:8px;justify-content:flex-end;min-width:200px}
+.why{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.why[hidden]{display:none}
+.why label{flex:1 1 100%;font-weight:600}.why input{flex:1 1 220px}.why p{margin:0;flex:1 1 100%;color:#a8124d;font-weight:600}.why p:empty{display:none}
+#none{background:#fff;border-radius:12px;padding:44px 20px;text-align:center}#none b{display:block;font-size:22px;margin-bottom:4px}#none button{margin-top:14px}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 0}
+.foot p{margin:0;font-size:15px}.foot label{margin-left:auto;padding:4px 4px 4px 12px;border-radius:10px;font-size:15px}
+#done{position:sticky;bottom:0;margin:auto calc(50% - 50vw) 0;padding:12px max(16px,calc(50vw - 560px));background:#06222e;color:#fff;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;min-height:68px}
+#done span{flex:1 1 220px}#done button{background:none;color:#fff;border-color:#fff}
+#done pre{flex:1 1 100%;margin:0;white-space:pre-wrap;font:inherit;background:#fff;color:#06222e;border-radius:8px;padding:12px 14px}
+#done [hidden],main [hidden]{display:none!important}
+@media(max-width:760px){#list li{grid-template-columns:minmax(0,1fr)}.act{justify-content:stretch}.act button{flex:1}.find,.find input{flex:1 1 100%}.foot label{margin-left:0}main h1{font-size:28px}}
+/* THE PROTOTYPE: to here. */
+</style>
+</head>
+<body data-view="first">
+
+<!-- SHELL: says "prototype" even if no script runs. -->
+<header id="prototype-bar" data-shell><p><b>Prototype, not the product</b><span id="prototype-where">A design to try out.</span></p></header>
+
+<!-- THE PROTOTYPE: replace from here. -->
+<main>
+  <header>
+    <h1>Time-off requests<small id="count"></small></h1>
+    <div class="find" data-part="find">
+      <input id="search" type="search" aria-label="Search by name or team" placeholder="Name or team">
+      <select id="which" aria-label="Show"><option value="waiting">Waiting</option><option value="approved">Approved</option><option value="declined">Declined</option><option value="all">All</option></select>
+    </div>
+    <button id="bulk" data-part="bulk">Approve all without a clash</button>
+  </header>
+  <ul id="list" data-part="requests"></ul>
+  <div id="none" hidden><b id="none-title"></b><span id="none-text"></span><br><button id="retry" data-prototype-tool hidden>Try again</button></div>
+  <div class="foot">
+    <p data-part="keys"><b>J</b> and <b>K</b> move, <b>A</b> approves, <b>D</b> declines, <b>U</b> undoes</p>
+    <label data-prototype-tool>For testing: <select id="state"><option value="usual">A usual morning</option><option value="many">300 requests</option><option value="empty">No requests</option><option value="loading">Loading</option><option value="failed">Can’t load</option></select></label>
+  </div>
+  <div id="done">
+    <span id="said" role="status">February 2027. Dark days are theirs, pink days are when someone on their team is already off.</span>
+    <button id="email" data-part="email" aria-expanded="false" hidden>See the email</button>
+    <button id="undo" data-part="undo" hidden>Undo</button>
+    <pre id="letter" hidden></pre>
+  </div>
+  <!-- One request. In the page, not in the script, so that prototype-check.py can see its buttons. -->
+  <template id="row"><li>
+    <div><b class="who"></b><span class="when"></span></div>
+    <div><div class="month" aria-hidden="true"></div><p class="clash"></p></div>
+    <div class="act" data-part="decide"><button class="no">Decline</button><button class="yes main">Approve</button></div>
+    <form class="why" data-part="decide" hidden><label></label><input maxlength="120" autocomplete="off"><button type="button" class="back">Cancel</button><button class="main">Decline and tell them</button><p role="alert"></p></form>
+  </li></template>
+</main>
+<!-- THE PROTOTYPE: to here. -->
+
+<!-- SHELL -->
+<section id="prototype-info" data-shell></section>
+
+<script id="prototype-shell">
+/* SHELL: draws the label, the switch and the facts from "prototype-facts". Opens on the first release, so nobody takes the later version for it. */
+{
+  const facts = JSON.parse(document.getElementById('prototype-facts').textContent);
+  const $ = id => document.getElementById(id);
+  const safe = text => String(text ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const list = items => '<ul>' + items.map(i => '<li>' + safe(i) + '</li>').join('') + '</ul>';
+  const inPrototype = {'as-designed': 'Works as designed', 'stand-in': 'Stand-in'};
+  const inRelease = {same: 'Same as here', different: 'Different', dimmed: 'Shown, not working yet', absent: 'Not there'};
+  const release = safe(facts.first_release);
+
+  const state = {draft: 'not approved yet', approved: 'approved', superseded: 'out of date'}[facts.status];
+  $('prototype-bar').innerHTML = `<p><b>Prototype ${safe(facts.version)}, not the product</b><span>Runs in ${safe(facts.runs_in)}. ${state[0].toUpperCase() + state.slice(1)}.</span></p>
+    <div role="group" aria-label="Which version to show"><button id="view-first">First release</button><button id="view-later">Later version</button></div>
+    <button id="prototype-more">What’s real?</button>`;
+
+  $('prototype-info').innerHTML = `<h2>What you’re trying</h2>
+    <p>${safe(facts.question)}</p>
+    ${facts.replaced_by ? `<p><b>Out of date.</b> Replaced by ${safe(facts.replaced_by)}.</p>` : ''}
+    <h3>Try this</h3>${list(facts.try)}
+    <h3>What’s real, and what ${release} will have</h3>
+    <table><thead><tr><th>Part</th><th>In this prototype</th><th>In ${release}</th></tr></thead><tbody>${facts.parts.map(p =>
+      `<tr><td><b>${safe(p.name)}</b>${p.note ? `<small>${safe(p.note)}</small>` : ''}</td><td>${inPrototype[p.prototype]}</td><td>${inRelease[p.first_release]}</td></tr>`).join('')}</tbody></table>
+    ${facts.pictures_only.length ? `<h3>Only in the pictures, not here</h3>${list(facts.pictures_only)}` : ''}
+    <h3>What this prototype can’t tell you</h3>${list(facts.cannot_show)}
+    <h3><label for="prototype-notes">Your notes</label></h3>
+    <p>What did you expect, and what happened? Notes stay in this browser until you copy and send them.</p>
+    <textarea id="prototype-notes"></textarea><button class="copy" id="prototype-copy">Copy my notes</button> <span id="prototype-copied" role="status"></span>`;
+
+  const apply = () => {
+    const first = document.body.dataset.view === 'first';
+    for (const part of facts.parts) for (const el of document.querySelectorAll(`[data-part="${part.id}"]`)) {
+      const off = first && part.first_release === 'dimmed';
+      el.style.display = first && part.first_release === 'absent' ? 'none' : '';
+      el.inert = off;
+      el.classList.toggle('prototype-dimmed', off);
+    }
+  };
+  const show = view => {
+    document.body.dataset.view = view;
+    $('view-first').setAttribute('aria-pressed', view === 'first');
+    $('view-later').setAttribute('aria-pressed', view === 'later');
+    apply();
+    document.dispatchEvent(new CustomEvent('prototypeview', {detail: view}));
+  };
+  $('view-first').onclick = () => show('first');
+  $('view-later').onclick = () => show('later');
+  $('prototype-more').onclick = () => $('prototype-info').scrollIntoView();
+
+  const notes = $('prototype-notes'), key = 'prototype-notes: ' + facts.name;
+  try { notes.value = localStorage.getItem(key) || ''; } catch {}
+  notes.oninput = () => { try { localStorage.setItem(key, notes.value); } catch {} };
+  $('prototype-copy').onclick = async () => {
+    const view = document.body.dataset.view === 'first' ? 'first release' : 'later version';
+    const text = `${facts.name}, prototype ${facts.version}, showing the ${view}, screen ${innerWidth} x ${innerHeight}\n${notes.value}`;
+    try { await navigator.clipboard.writeText(text); $('prototype-copied').textContent = 'Copied.'; }
+    catch { notes.focus(); notes.select(); $('prototype-copied').textContent = 'Couldn’t copy. Your notes are selected, so copy them by hand.'; }
+  };
+  addEventListener('DOMContentLoaded', () => {
+    show('first');
+    new MutationObserver(apply).observe(document.querySelector('main'), {childList: true, subtree: true});   // parts a script adds later
+  });
+}
+</script>
+
+<script>
+/* THE PROTOTYPE: replace from here. Throwaway code: it is never copied into the product. */
+{
+  const $ = id => document.getElementById(id);
+  // Made-up data. February 2027 starts on a Monday and has exactly four weeks. [name, team, first day, last day, kind]
+  const PEOPLE = [['Maya Lind', 'Support', 8, 10, 'Vacation'], ['Tomas Reyes', 'Design', 15, 19, 'Vacation'], ['Aisha Bello', 'Support', 9, 9, 'Medical'],
+    ['Jonas Weber', 'Design', 17, 18, 'Vacation'], ['Priya Nair', 'Sales', 1, 5, 'Parental leave'], ['Christopher Abernathy-Wolfe', 'Sales', 22, 26, 'Vacation'], ['Lena Fischer', 'Support', 24, 24, 'Moving house']];
+  const ALREADY_OFF = [['Sam Ortiz', 'Support', 24, 25], ['Hugo Blanc', 'Sales', 11, 12]];
+  let requests = [], past = [], here = 0, letter = '';
+
+  const workday = d => (d - 1) % 7 < 5;
+  const days = r => { let n = 0; for (let d = r.from; d <= r.to; d++) n += workday(d); return n; };
+  const length = r => days(r) === 1 ? '1 day' : days(r) + ' days';
+  const dates = r => r.from === r.to ? 'Feb\u00a0' + r.from : `Feb\u00a0${r.from}\u00a0to\u00a0${r.to}`;
+  const first = r => r.who.split(' ')[0];
+  const plural = n => n === 1 ? '1 request' : n + ' requests';
+  const off = r => [...ALREADY_OFF.map(([who, team, from, to]) => ({who, team, from, to})), ...requests.filter(o => o.is === 'approved' && o !== r)].filter(o => o.team === r.team);
+  const clashes = r => off(r).filter(o => o.from <= r.to && o.to >= r.from);
+
+  const load = state => {
+    const count = {usual: PEOPLE.length, many: 300}[state] || 0;
+    requests = Array.from({length: count}, (_, i) => {
+      const [who, team, from, to, kind] = PEOPLE[i % PEOPLE.length], n = Math.floor(i / PEOPLE.length);
+      return {id: i, who: who + (n ? ' ' + (n + 1) : ''), team: team + (n ? ' ' + (n + 1) : ''), from, to, kind, is: 'waiting'};
+    });
+    past = []; here = 0;
+    $('said').textContent = 'February 2027. Dark days are theirs, pink days are when someone on their team is already off.';
+    $('undo').hidden = $('email').hidden = $('letter').hidden = true;
+    draw();
+  };
+
+  const shown = () => {
+    const words = $('search').value.trim().toLowerCase(), which = $('which').value;
+    return requests.filter(r => (which === 'all' || r.is === which) && (r.who + ' ' + r.team).toLowerCase().includes(words));
+  };
+  const row = (r, i) => {
+    const li = $('row').content.cloneNode(true).firstElementChild, get = c => li.querySelector(c), others = off(r), hit = clashes(r);
+    const also = r.is === 'waiting' ? requests.filter(o => o !== r && o.is === 'waiting' && o.team === r.team && o.from <= r.to && o.to >= r.from) : [];
+    li.dataset.id = r.id;
+    get('.who').textContent = r.who;
+    get('.when').textContent = `${r.team}. ${r.kind}, ${dates(r)}, ${length(r)}`;
+    get('.month').innerHTML = Array.from({length: 28}, (_, k) => {
+      const d = k + 1, mine = d >= r.from && d <= r.to, other = others.some(o => d >= o.from && d <= o.to);
+      return `<i class="${workday(d) ? '' : 'end '}${mine && other ? 'both' : mine ? 'off' : other ? 'other' : ''}"></i>`;
+    }).join('');
+    get('.clash').textContent = hit.length ? `Clashes with ${hit.map(o => o.who).join(' and ')}`
+      : also.length ? `${also.map(o => o.who).join(' and ')} asked for the same days` : 'Nobody else on the team is off then';
+    get('.clash').classList.toggle('yes', hit.length > 0);
+    if (r.is !== 'waiting') get('.act').textContent = r.is === 'approved' ? 'Approved' : 'Declined: ' + r.why;
+    else {
+      const form = get('.why'), why = form.querySelector('input');
+      get('.yes').setAttribute('aria-label', 'Approve ' + r.who); get('.no').setAttribute('aria-label', 'Decline ' + r.who);
+      why.id = 'why-' + r.id; form.querySelector('label').htmlFor = why.id;
+      form.querySelector('label').textContent = `Why? ${first(r)} will see this.`;
+      get('.yes').onclick = () => decide([r], 'approved');
+      get('.no').onclick = () => { form.hidden = false; why.focus(); };
+      get('.back').onclick = () => { form.hidden = true; get('.no').focus(); };
+      form.onsubmit = e => {
+        e.preventDefault();
+        if (!why.value.trim()) { form.querySelector('p').textContent = 'Write a reason first.'; why.focus(); } else decide([r], 'declined', why.value.trim());
+      };
+    }
+    if (document.body.dataset.view === 'later' && i === here) li.classList.add('here');
+    return li;
+  };
+  const draw = () => {
+    const state = $('state').value, list = shown(), waiting = requests.filter(r => r.is === 'waiting').length;
+    here = Math.max(0, Math.min(here, list.length - 1));
+    $('list').replaceChildren(...list.map(row));
+    $('list').hidden = !list.length; $('none').hidden = !!list.length;
+    $('retry').hidden = state !== 'failed';
+    $('count').textContent = ['loading', 'failed'].includes(state) ? ' ' : waiting ? plural(waiting) + ' waiting for you' : 'Nothing is waiting for you';
+    const [title, text] = state === 'loading' ? ['Loading requests…', 'This usually takes a second or two.']
+      : state === 'failed' ? ['The requests didn’t load', 'Nothing was lost. Check your connection and try again.']
+      : $('search').value.trim() ? ['No match', 'Check the spelling, or show All instead of one kind.']
+      : $('which').value === 'waiting' ? ['All done', 'New requests appear here as people send them.'] : ['Nothing here yet', 'Decisions appear here once you make them.'];
+    $('none-title').textContent = title; $('none-text').textContent = text;
+  };
+
+  const decide = (some, is, why = '') => {
+    const before = requests.map(r => ({...r}));
+    const changed = some.filter(r => !(some.length > 1 && clashes(r).length) && ((r.is = is), (r.why = why), true));
+    past.push({before, text: $('said').textContent, letter});
+    const r = changed[0], what = is === 'approved' ? 'Approved' : 'Declined';
+    $('said').textContent = changed.length === 1 ? `${what}: ${r.who}, ${dates(r)}.` : `${what} ${plural(changed.length)}.`;
+    letter = `To ${first(r)}: your time off, ${dates(r)}, was ${is}.${why ? ' Reason: ' + why : ''}` + (changed.length > 1 ? `\n(and ${changed.length - 1} more like it)` : '') + '\nNot sent: this is a prototype.';
+    after();
+  };
+  const after = () => {
+    $('undo').hidden = !past.length; $('email').hidden = !past.length; $('letter').hidden = true;
+    $('email').setAttribute('aria-expanded', false); $('letter').textContent = letter;
+    draw();
+  };
+  const undo = () => {
+    const last = past.pop();
+    if (!last) return;
+    requests = last.before; letter = last.letter; $('said').textContent = past.length ? last.text : 'Undone. Nothing is decided yet.';
+    after();
+  };
+
+  $('undo').onclick = undo;
+  $('email').onclick = () => { $('letter').hidden = !$('letter').hidden; $('email').setAttribute('aria-expanded', !$('letter').hidden); };
+  $('bulk').onclick = () => {
+    const clear = requests.filter(r => r.is === 'waiting' && !clashes(r).length);
+    if (clear.length) decide(clear, 'approved'); else $('said').textContent = 'Every request left clashes with someone.';
+  };
+  $('search').oninput = $('which').onchange = () => { here = 0; draw(); };
+  $('state').onchange = () => load($('state').value);
+  $('retry').onclick = () => { $('state').value = 'usual'; load('usual'); };
+  addEventListener('keydown', e => {
+    if (document.body.dataset.view !== 'later' || e.target.closest('input,select,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const key = e.key.toLowerCase(), list = shown(), r = list[here];
+    if (key === 'j' || key === 'k') { here += key === 'j' ? 1 : -1; draw(); document.querySelector('.here')?.scrollIntoView({block: 'nearest'}); }
+    else if (key === 'u') undo();
+    else if (key === 'a' && r?.is === 'waiting') decide([r], 'approved');
+    else if (key === 'd' && r?.is === 'waiting') { e.preventDefault(); document.querySelector('.here .no').click(); }
+  });
+  document.addEventListener('prototypeview', draw);
+  load('usual');
+}
+/* THE PROTOTYPE: to here. */
+</script>
+</body>
+</html>

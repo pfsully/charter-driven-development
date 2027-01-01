@@ -68,6 +68,9 @@ docker-compose.override.yml
 # --- Claude Code local session artifacts ---
 .claude/settings.local.json
 
+# --- Python scripts ---
+__pycache__/
+
 # --- Logs and temp ---
 *.log
 tmp/

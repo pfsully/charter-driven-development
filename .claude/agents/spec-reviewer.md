@@ -23,6 +23,7 @@ You check that the system is building what its specs say, and no more. You exist
 
 **4 UX** (only if a screen was added or changed; otherwise sign "no screen changed")
 - Does every new screen or new region have a wireframe marked **Approved**, with every part `ux-standards.md` requires? A draft is a refusal.
+- If a working prototype was approved: does the code do what that yes covered, is each stand-in replaced or in the gap log, and is the prototype marked superseded? Any of its code in the product is a refusal (`docs/Working-Prototypes.md` §7).
 - Does the code match it: named regions, data bindings, words, every state (empty, loading, error, populated), and every action?
 - Resilience, accessibility and platform rules in `ux-standards.md` (`UX-<n>`): direct entry, relaunch, offline, permission denied, accessible names, target sizes.
 

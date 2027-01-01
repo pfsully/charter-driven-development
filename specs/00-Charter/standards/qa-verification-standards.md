@@ -29,7 +29,7 @@ a screenshot or recording for UI changes.)
 |---|---|
 | Any code | Module tests and a zero-warning build from the commit being signed, and a full run that includes it |
 | Bug fix | A test that fails without the fix |
-| Screen | Each of the four states shown (screenshot or recording), matched to its wireframe |
+| Screen | Each of the four states shown (screenshot or recording), matched to its wireframe. If a working prototype was approved, its tasks done in the build, and each difference explained |
 | Data migration | Before/after data diff, and a test that reads the old format |
 | Infrastructure | <plan output / dry run> |
 

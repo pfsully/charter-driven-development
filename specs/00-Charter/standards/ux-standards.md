@@ -51,6 +51,21 @@ No new screen is built, and no existing screen gains a region, before its wirefr
 
 A wireframe starts as **Draft** and only the owner marks it **Approved**. Pausing for that approval is the one stop a Tier 2 request always makes (`docs/Intent-Auto-Routing-Protocol.md`).
 
+## Working prototypes
+(Which screens or controls in this system can only be judged by using
+them, and on which device, browser or operating system they are tried.)
+
+### UX-8 Try it before it is built
+A design that has to be used to be judged gets a working prototype, made before product code and tried on <target browser, computer or device> (`docs/Working-Prototypes.md`). Prototypes live in `specs/03-User-Experience/prototypes/`. Each one:
+
+1. **says what it is:** a prototype and not the product, where it runs, what works as designed, what is a stand-in, and what it can't show;
+2. **opens as the first release,** with anything later dimmed, missing, or behind a switch that is plainly marked;
+3. **passes** `scripts/prototype-check.py`, if it is a web page;
+4. **is approved by number,** with a yes that says what it covers. The wireframe is updated to match, and stays what UX-7 requires;
+5. **is never product code.** It is retired when the real thing exists.
+
+Always prototyped here: <for example the main task, or any flow of three steps or more>.
+
 ## Owned by
 UX (or: the founder/lead, wearing this hat). Reviewed every
 [cadence], and before the first screen of any new capability is
