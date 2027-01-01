@@ -1,0 +1,14 @@
+{
+  "always": ["smoke: the product starts, does its core job, and saves", "guardrails"],
+  "rules": [
+    {"paths": ["docs/*", "*.md"], "run": []},
+    {"paths": ["src/shared/*"], "run": ["full suites"]},
+    {"paths": ["src/core/*"], "run": ["complete set: core job"]},
+    {"paths": ["src/store/*", "src/sync/*"], "run": ["complete set: saved data"]},
+    {"paths": ["src/payments/*"], "run": ["complete set: payments"]},
+    {"paths": ["src/*"], "run": ["module tests: {dir}"]},
+    {"paths": ["tests/ui/*"], "run": ["UI tests that changed"]},
+    {"paths": ["build/*", "package.json"], "run": ["full suites"]}
+  ],
+  "unmapped": ["full suites"]
+}

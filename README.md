@@ -233,10 +233,12 @@ Eight protocols put this discipline into day-to-day use. Each has a short versio
     AWAY_CHECKLIST.md                        <- every approval and hands-on step, asked before the owner leaves
     UAT_REPORT.md                            <- what failed, in plain words, for the owner to accept or refuse
     RELEASE_SIGNOFF.md                       <- the evidence for one production release
+    test-map.json                            <- which tests each part of the code needs, read by test-plan.py
     lanes.json                               <- the lanes of work the idle alarm watches
   scripts/
     backlog-check.py                         <- lists approved specs the live plan does not name (test: test_backlog_check.py)
     idle-check.py                            <- reports a lane of work that has gone quiet (test: test_idle_check.py)
+    test-plan.py                             <- turns a change's files into the tests to run (test: test_test_plan.py)
     gui-preflight.swift                      <- finds a system dialog before an unattended GUI test run (macOS)
   specs/
     00-Charter/

@@ -3,7 +3,7 @@
 One per build, before anyone installs it (`docs/Release-Testing.md` §3). Private to the project. Plain words: the reader is deciding whether
 to install, not debugging.
 
-**Verdict:** <ready to install | ready if you can live with the list below | not ready, because …>
+**Verdict:** <start with "Partly tested: no full run on this build" if that is so> <ready to install | ready if you can live with the list below | not ready, because …>
 **Commit:** <hash> · **Full run on this commit:** <yes: date, passed / ran / expected | NO: last full run <date, commit>, targeted tests since then <passed / ran / expected>> · **Backup made and opened:** <yes, where | no>
 
 ## Critical (must be empty to install)

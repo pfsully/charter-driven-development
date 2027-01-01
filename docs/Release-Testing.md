@@ -55,8 +55,8 @@ can go out with it**. Every P0 is critical. A P1 can be either.
 
 1. **One known build.** The version and build number can be read inside the product, and match a commit.
 2. **The tests are stated, not implied.** Best is a full run on that exact commit. Otherwise, the targeted tests for everything merged
-   since the last full run (§7) have passed on it, and the first line of the report says "no full run on this build", with the date and
-   commit of the last one.
+   since the last full run (§7) have passed on it, and the first line of the report says "partly tested: no full run on this build",
+   with the date and commit of the last one.
 3. **No critical findings.**
 4. **A way back.** Testers' data is backed up, and the backup has been opened, before anything is installed over it.
 5. **The report is written** from [`templates/UAT_REPORT.md`](../templates/UAT_REPORT.md) and the owner has said yes to this build.
@@ -131,9 +131,14 @@ the old feature that the new code broke. So run a targeted set often and the ful
 
 - **Name the critical areas in advance:** the few where a failure would hurt users most, such as saved data, payments and the product's
   core job. List them in `qa-verification-standards.md` (QA-8).
-- **Write down which tests cover what.** "What changed" comes from that map and the changed files, not from a guess on the day.
-- **Merged isn't done.** A daytime change may merge on its targeted tests. It is signed as done only after a full run that includes it.
-  One full run can cover a batch.
+- **Write down which tests cover what, as a file a script reads.** "What changed" comes from that map and the changed files, not from
+  a guess on the day. [`scripts/test-plan.py`](../scripts/test-plan.py) reads a map ([`templates/test-map.json`](../templates/test-map.json))
+  and the changed paths, and prints the runs: the smoke check every time, each touched module, a critical area's complete set, and the
+  full suites for shared code or any path the map doesn't cover. It can't see what depends on a module, so add those tests to that
+  module's rule. It prints the plan; running it is up to you.
+- **Keep the smoke check to a few named tests,** so it stays minutes long.
+- **Merged isn't done.** A daytime change may merge on its targeted tests. Until a full run has included it, it is "built, not signed".
+  The night's run on the day's merges is the one to sign from, and it can cover a batch.
 - **When the full run finds what the targeted set missed,** fix the map as well as the bug, so the next change like it runs the right tests.
 - **Full runs can become rarer, never absent.** Once the product has settled and full runs have stopped finding anything the targeted
   sets missed, one per release may be enough. If they start finding things again, go back to nightly.

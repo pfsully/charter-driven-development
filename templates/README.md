@@ -12,4 +12,5 @@ Starter files to copy into a project when it needs them. Each is generic: fill i
 | [PROJECT_PLAN.md](PROJECT_PLAN.md) | `PROJECT_PLAN.md`, kept private with the project | The plan by day, and what each new request moves ([Project Plan Tracking](../docs/Project-Plan-Tracking.md)) |
 | [QA_BACKLOG.md](QA_BACKLOG.md) | `QA_BACKLOG.md` (or wherever the charter keeps it) | Findings sorted by the [QA Triage & Pipeline Insertion Protocol](../docs/QA-Triage-Protocol.md) |
 | [RELEASE_SIGNOFF.md](RELEASE_SIGNOFF.md) | The release record, kept private with the project | The evidence for one production release ([Release Testing](../docs/Release-Testing.md) §5) |
+| [test-map.json](test-map.json) | `test-map.json` | Which tests each part of the code needs, read by `scripts/test-plan.py` ([Release Testing](../docs/Release-Testing.md) §7) |
 | [UAT_REPORT.md](UAT_REPORT.md) | The message sent before a UAT build is installed | What failed, in plain words, for the owner to accept or refuse (§3) |
