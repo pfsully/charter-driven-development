@@ -19,7 +19,7 @@ This is the one door every new capability comes through. It writes specs, never 
    - a row in `business-capabilities.md`, state **Proposed**;
    - a row in the owning squad's capability spec;
    - unless it is a single setting, a feature spec at `specs/07-Feature-Specs/<short-name>.md` with: what it does, what it explicitly does not do, acceptance criteria written to `business-capability-standards.md` (each one testable, each with its limit), the data it touches and their classes, and open questions;
-   - if it has a screen, a wireframe in `specs/03-User-Experience/wireframes/` with every part `ux-standards.md` requires, marked **Draft**;
+   - if it has a screen, a wireframe in `specs/03-User-Experience/wireframes/` with every part `ux-standards.md` requires, marked **Draft**. If the question is how it feels, moves, sounds or flows, offer `/playable-sample`;
    - a row in the squad's gap log: "not yet built";
    - if it needs an architecture decision, run `/adr`.
 6. **Stop.** Write no application code. Finish with a short summary, the files written, and the questions only the owner can answer, including approval of the spec and of any wireframe.

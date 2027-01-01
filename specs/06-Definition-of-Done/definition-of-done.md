@@ -13,6 +13,10 @@ Before any change is considered complete, confirm:
       undocumented behavior introduced (business-capability-standards.md)
 - [ ] UX (if real screens exist): matches persona/journey/resilience
       requirements (ux-standards.md)
+- [ ] Playable sample (if one was approved): the build does what the yes
+      covered, every stand-in was replaced or has a gap row, none of the
+      sample's code is in the product, and the sample is marked
+      superseded (docs/Playable-Samples.md §7)
 - [ ] AI/ML model governance (if a trained or fine-tuned model is in
       scope): model inventoried, risk tier assigned, and every
       applicable section of ai-model-standards.md complete

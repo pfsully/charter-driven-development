@@ -24,6 +24,7 @@ This is a personal framework — Charter-Driven Development — not a specific e
 | When the work will be done, and what each new request moves, by day | `docs/Project-Plan-Tracking.md`, with `templates/PROJECT_PLAN.md` and `/plan` |
 | Whether anything the owner asked for or approved has fallen out of the plan, checked on a schedule | `docs/Backlog-Review.md`, with `scripts/backlog-check.py`, `templates/BACKLOG_REVIEW.md` and `/backlog-review` |
 | When to ask the owner and when to apply a safe default and report it in a digest; unattended GUI runs; guardrail tests; layout checks; non-destructive data | `docs/Process-Efficiencies.md`, with `templates/CHECKPOINT_DIGEST.md` and `templates/DEVICE_SMOKE_CHECKLIST.md` |
+| Whether a design feels right in the hand, before anyone builds it, and how to keep a convincing sample from being taken for the product | `docs/Playable-Samples.md`, with `templates/playable-sample.html`, `templates/SAMPLE_REVIEW.md`, `scripts/sample-check.py` and `/playable-sample` |
 | How to stop one failure, or one unanswered prompt, from idling a whole build, especially overnight | `docs/Keeping-Work-Moving.md`, with `scripts/idle-check.py`, `templates/lanes.json` and `templates/AWAY_CHECKLIST.md` |
 | Whether a build is ready for test users, or for everyone, and which known bugs it may go out with | `docs/Release-Testing.md`, with `templates/UAT_REPORT.md` and `templates/RELEASE_SIGNOFF.md` |
 
@@ -58,6 +59,7 @@ Most teams should not start with the full squad-simulated, phase-sequenced, wire
 | **Squads** | None — one undivided capability list, one person or team doing all eight hats without formally naming them as separate "hats" | Simulated squads (Part 2), each with its own capability spec and gap log |
 | **Phase sequencing** | None, or ad hoc — build in the order that makes obvious sense | MVP-style phases with explicit in-scope/out-of-scope, a Definition of Done, and a demo script per phase |
 | **Wireframes** | Optional, lightweight — a short description of a screen is enough | Mandatory spec artifact (Part 4, UX) — a screen isn't built until its wireframe exists |
+| **Playable samples** | Optional: the starter's label and its what's-real list are enough | Offered with the wireframe whenever the question is feel, motion, sound or flow, and recorded round by round |
 | **Subagents** | None, or just `spec-reviewer` | `spec-reviewer` plus `privacy-auditor`, `architecture-reviewer` and `qa-verifier`, started together by `/dod-check` |
 | **Gap log** | One shared list for the whole build | One gap log per simulated squad |
 
@@ -179,7 +181,7 @@ Never implement more than one screen, endpoint, or capability in a single Claude
 
 ### Routing requests, and running squads in parallel
 
-Eight protocols put this discipline into day-to-day use. Each has a short version in `CLAUDE.md` and a full version in `docs/`:
+Nine protocols put this discipline into day-to-day use. Each has a short version in `CLAUDE.md` and a full version in `docs/`:
 
 - **Natural-Language Intent Auto-Routing** (`docs/Intent-Auto-Routing-Protocol.md`) sorts every request into one of three tiers before anything is touched: Tier 1 (copy, polish, a bug inside one squad) is fixed in one pass with a failing-first test; Tier 2 (a new feature or screen) goes through `/new-capability`, `/spec-check`, `/build-capability` and `/dod-check`, pausing only for wireframe approval, a real architectural doubt, or cross-squad impact; Tier 3 (the charter, security or data classification, a shared contract) stops before any code until the owner approves an ADR or charter amendment. When in doubt, the higher tier wins.
 - **Parallel Squad Worktree Orchestration** (`docs/Parallel-Squad-Worktree-Orchestration.md`) says when one-capability-at-a-time can run as several squads at once: one subagent per squad in its own git worktree, at most four, only with approved specs, disjoint paths, no dependencies between tasks and no shared-contract change; shared contracts are built alone first; branches merge back one at a time in dependency order with tests after each. Its second case is `/dod-check`'s four read-only reviewers running in parallel.
@@ -189,6 +191,7 @@ Eight protocols put this discipline into day-to-day use. Each has a short versio
 - **Process Efficiencies** (`docs/Process-Efficiencies.md`) keeps a build moving without losing control of it. Tier A decisions (architecture, data migrations or deletions, pricing, security and legal rules, new wireframes) are always asked first. Tier B choices (low-risk wording, layout polish, test-harness changes) take the safest charter-compliant option and are listed together in one checkpoint digest. GUI suites start with a preflight for system dialogs and run in a scheduled window, with the display kept awake only for the run. Guardrail tests scan strings, licences, storage paths and architecture rules on every commit. Every new or changed view gets a no-overlap frame check, plus a 5-minute device smoke pass after each UI milestone. Imports, migrations and template edits copy first and never overwrite silently.
 - **Keeping Work Moving** (`docs/Keeping-Work-Moving.md`) limits what one problem can cost. A failed test holds only the delivery it guards while the other lanes continue; a cause not found in an hour means a build without the suspect change starts its full tests; finished work merges in small batches; a scheduled script reports any lane that has gone quiet; and everything the owner must approve or do by hand is rehearsed and asked before they leave. No test is removed or loosened.
 - **Release Testing** (`docs/Release-Testing.md`) sets two bars. A UAT release may go to the owner and invited testers with known small problems, each described in plain words and accepted by the owner for that build. A production release has no failing test, no critical finding, a clean install and an upgrade proved with realistic data, and all eight signatures. What counts as critical is written down before release day. It also sets when to run what: targeted tests and a smoke check for each change, the complete set for a critical area, and the full suites nightly and before production. A suite that did not run is reported as not run, never as passed.
+- **Playable Samples** (`docs/Playable-Samples.md`) lets the owner use a design before it is built. When the question is how something feels, moves, sounds or flows, a small throwaway sample goes with the draft wireframe, for trying on the real device. It opens as the first release, and says where it runs, what is a stand-in and what it can't show; `scripts/sample-check.py` finds what the label leaves out. Trying isn't approving: the yes names the sample's number and what it covers, the wireframe is updated to match, and the product is built from the wireframe, never from the sample's code.
 
 ---
 
@@ -207,6 +210,7 @@ Eight protocols put this discipline into day-to-day use. Each has a short versio
       adr.md                         <- record an architecture decision when one is made
       build-capability.md            <- one screen/endpoint/flow per pass
       plan.md                        <- the daily plan update, or a new request placed in it
+      playable-sample.md             <- a sample of a draft design that the owner can try, before any product code
       backlog-review.md              <- groom the backlog, then find approved work with no place
     agents/
       spec-reviewer.md                <- independent audit of finished work against specs/
@@ -222,6 +226,7 @@ Eight protocols put this discipline into day-to-day use. Each has a short versio
     Project-Plan-Tracking.md                 <- the plan by day, and what each new request moves
     Backlog-Review.md                        <- the scheduled check that nothing approved is missing from the plan
     Keeping-Work-Moving.md                   <- limits on what one failure, or one prompt, can hold up
+    Playable-Samples.md                      <- trying a design before it is built, and what a sample must say about itself
     Release-Testing.md                       <- what a UAT build and a production release each have to pass
   templates/
     README.md                                <- the template index
@@ -233,12 +238,15 @@ Eight protocols put this discipline into day-to-day use. Each has a short versio
     AWAY_CHECKLIST.md                        <- every approval and hands-on step, asked before the owner leaves
     UAT_REPORT.md                            <- what failed, in plain words, for the owner to accept or refuse
     RELEASE_SIGNOFF.md                       <- the evidence for one production release
+    playable-sample.html                     <- a working sample to copy: the label, the first-release switch, the facts
+    SAMPLE_REVIEW.md                         <- what happened when someone tried a sample, and what the yes covers
     test-map.json                            <- which tests each part of the code needs, read by test-plan.py
     lanes.json                               <- the lanes of work the idle alarm watches
   scripts/
     backlog-check.py                         <- lists approved specs the live plan does not name (test: test_backlog_check.py)
     idle-check.py                            <- reports a lane of work that has gone quiet (test: test_idle_check.py)
     test-plan.py                             <- turns a change's files into the tests to run (test: test_test_plan.py)
+    sample-check.py                          <- finds what a playable sample fails to say about itself (test: test_sample_check.py)
     gui-preflight.swift                      <- finds a system dialog before an unattended GUI test run (macOS)
   specs/
     00-Charter/
@@ -262,6 +270,7 @@ Eight protocols put this discipline into day-to-day use. Each has a short versio
     03-User-Experience/
       <user-experience-flows>.md
       wireframes/  (or a single wireframes.html — either is fine, be consistent)
+      samples/                               <- additive: playable samples, throwaway, never product code
     04-Data-and-Infrastructure/
       <data-and-infrastructure>.md
     05-Test-Data-Strategy/
@@ -429,6 +438,12 @@ every screen. Low fidelity is fine — this is a specification of
 regions, bindings, states, and actions, not a visual design pass.
 What's not acceptable is a screen being built with no wireframe at all,
 or a wireframe that only shows the happy-path state.
+
+## Playable samples
+When the question is how something feels, moves, sounds or flows, a
+playable sample goes with the draft wireframe, and says where it runs,
+what is a stand-in and what the first release will have. The approved
+wireframe stays the thing that is built. See docs/Playable-Samples.md.
 
 ## Owned by
 UX (or: the founder/lead, wearing this hat). Reviewed every [cadence],

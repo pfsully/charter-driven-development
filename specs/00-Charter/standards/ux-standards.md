@@ -51,6 +51,21 @@ No new screen is built, and no existing screen gains a region, before its wirefr
 
 A wireframe starts as **Draft** and only the owner marks it **Approved**. Pausing for that approval is the one stop a Tier 2 request always makes (`docs/Intent-Auto-Routing-Protocol.md`).
 
+## Playable samples
+(Which screens or controls in this system can only be judged by using
+them, and on which device they are tried.)
+
+### UX-8 Try it before it is built
+A design question about feel, motion, sound or flow is answered with a playable sample, made before product code and tried on <target device> (`docs/Playable-Samples.md`). Samples live in `specs/03-User-Experience/samples/`. Each one:
+
+1. **says what it is:** a sample and not the product, where it runs, what works as designed, what is a stand-in, and what it can't show;
+2. **opens as the first release,** with anything later dimmed, missing, or behind a switch that is plainly marked;
+3. **passes** `scripts/sample-check.py`, if it is a web page;
+4. **is approved by number,** with a yes that says what it covers. The wireframe is updated to match, and stays what UX-7 requires;
+5. **is never product code.** It is retired when the real thing exists.
+
+Always sampled here: <for example the main control, or anything used without looking>.
+
 ## Owned by
 UX (or: the founder/lead, wearing this hat). Reviewed every
 [cadence], and before the first screen of any new capability is

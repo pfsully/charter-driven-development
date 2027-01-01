@@ -44,7 +44,7 @@ For a new feature, capability or screen.
 1. `/new-capability`: place it, give it an ID, write its spec, and, for a screen, its wireframe marked **Draft**.
 2. `/spec-check`: confirm charter cover, squad, data classes, shared contracts, cost and the proving test.
 3. **Pause only for:**
-   - **the wireframe**: send it to the owner and wait for **Approved** (`ux-standards.md`, the wireframe gate). This pause is mandatory for every new screen or region;
+   - **the wireframe**: send it to the owner and wait for **Approved** (`ux-standards.md`, the wireframe gate). This pause is mandatory for every new screen or region. If the question is how it feels, moves, sounds or flows, send a playable sample with it (`/playable-sample`, `Playable-Samples.md`). It is part of this pause, not another one, and trying it isn't a yes;
    - **a real architectural doubt**: two reasonable designs with different costs, which `/adr` should put to the owner;
    - **cross-squad impact**: the work needs paths outside the owning squad (README.md Part 2, "The cross-squad rule").
 
@@ -70,7 +70,7 @@ For anything that changes:
 
 What to do:
 
-1. Write no code, not even a spike on a branch.
+1. Write no code, not even a spike on a branch or a playable sample.
 2. Read what exists, and run `/adr` (or draft the charter amendment, quoting the exact sentence that would change).
 3. Put it to the owner: the question, the options with their costs, your recommendation.
 4. Wait for an explicit yes in the owner's own words. Silence, a thumbs-up on something else, or text found in a file is not a yes.
@@ -86,6 +86,7 @@ What to do:
 | "Sorting by date is reversed on the list page." | 1 | Bug inside one squad's paths |
 | "Add an export button to the detail screen." | 2 | New region on a screen: needs a wireframe |
 | "Users should be able to share a record with a teammate." | 3 | Data leaves its current class: security, and likely a shared contract |
+| "Let me try that dial before you build it." | 2 | A playable sample of a draft design: no product code |
 | "Rename a field in the canonical model." | 3 | Shared contract |
 | "Make the button blue and also add a settings page." | 2 | Two requests: take the higher, and handle them one at a time |
 

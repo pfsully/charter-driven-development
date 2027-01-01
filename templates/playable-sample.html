@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kitchen timer sample</title>
+<meta name="claude:search" content="A playable design sample of a kitchen timer. Turn a large dial to set the minutes, start and pause it, and hear a chime. A label says it is a sample, a switch shows the first release or the later version, and a table says what is real and what is a stand-in.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  PLAYABLE SAMPLE: a worked example and a starter. How to use one: docs/Playable-Samples.md.
+  To make your own, copy this file to specs/03-User-Experience/samples/<screen>-sample.html, then:
+    1. Rewrite the facts in the "sample-facts" block. The label, the switch and the table below are all drawn from them.
+    2. Replace what is inside <main>, its styles and its script. Put data-part="<id>" on every control or group of controls, with the
+       same id in the facts. Put data-sample-tool on anything that only helps people test.
+    3. Leave the parts marked SHELL alone.
+    4. Run: python3 scripts/sample-check.py <your file>, then open it on the device people will use.
+-->
+<script type="application/json" id="sample-facts">
+{
+  "name": "Kitchen timer",
+  "version": 1,
+  "date": "2027-01-01",
+  "status": "draft",
+  "question": "Is turning a dial a quick, comfortable way to set the time with one thumb?",
+  "runs_in": "this web page",
+  "first_release": "the first release",
+  "wireframe": "specs/03-User-Experience/wireframes/kitchen-timer.md",
+  "parts": [
+    {"id": "dial", "name": "The dial", "sample": "as-designed", "first_release": "same", "note": "One minute for each click of the dial, up to 60"},
+    {"id": "run", "name": "Start, pause and reset", "sample": "as-designed", "first_release": "same", "note": ""},
+    {"id": "chime", "name": "The chime", "sample": "stand-in", "first_release": "different", "note": "Made by the web page. The product will play a recorded bell, not chosen yet"},
+    {"id": "repeat", "name": "Repeat", "sample": "as-designed", "first_release": "dimmed", "note": "On screen from the start, working later"},
+    {"id": "label", "name": "Name this timer", "sample": "as-designed", "first_release": "absent", "note": "Planned for a later version"}
+  ],
+  "pictures_only": [],
+  "cannot_show": [
+    "Ringing while the phone is locked or another app is open",
+    "How loud the real bell is across a kitchen",
+    "How much battery a long timer uses"
+  ],
+  "try": [
+    "Set 12 minutes, using only the thumb of the hand holding the phone.",
+    "You meant 9. Change it.",
+    "Start it, then pause it as if the doorbell rang."
+  ]
+}
+</script>
+<style>
+/* SHELL: the label, the switch and the facts. */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:#fff;color:#1c1a19;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1463d8;outline-offset:3px}
+#sample-bar{position:sticky;top:0;z-index:1000;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 16px;background:#ffd60a;color:#1c1a19}
+#sample-bar p{margin:0;flex:1 1 230px;line-height:1.3}
+#sample-bar p span{display:block;font-size:14px}
+#sample-bar [role=group]{display:flex;border:2px solid #1c1a19;border-radius:10px;overflow:hidden}
+#sample-bar button{min-height:44px;padding:0 14px;border:0;background:none;font-weight:600;font-size:15px;cursor:pointer}
+#sample-bar [aria-pressed=true]{background:#1c1a19;color:#fff}
+#sample-bar #sample-more{text-decoration:underline;text-underline-offset:3px;padding:0 4px}
+body[data-view=later] #sample-bar{background:#c9b6ff}
+.sample-dimmed{opacity:.4}
+[data-sample-tool]{border:2px dashed currentColor!important}
+#sample-info{padding:32px max(16px,calc(50vw - 520px)) 56px;scroll-margin-top:110px}
+#sample-info h2{font-size:26px;line-height:1.15;margin:0 0 8px}
+#sample-info h3{font-size:18px;margin:28px 0 6px}
+#sample-info p{margin:0 0 12px;max-width:68ch}
+#sample-info li{margin:4px 0;max-width:68ch}
+#sample-info table{width:100%;border-collapse:collapse}
+#sample-info th,#sample-info td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #d8d4d0}
+#sample-info td small{display:block;font-size:14px;color:#5b5551}
+#sample-info textarea{display:block;width:100%;min-height:120px;padding:12px;border:2px solid #1c1a19;border-radius:10px;font-size:16px;background:#fff}
+#sample-info .copy{margin-top:10px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#1c1a19;color:#fff;font-weight:600;cursor:pointer}
+@media(max-width:560px){#sample-info table{font-size:14px}}
+</style>
+<style>
+/* THE SAMPLE: replace from here. */
+main{background:#d8341f;color:#fff8ec;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 16px 32px}
+main h1{margin:0;font-size:22px;font-weight:600}
+#dial{width:min(86vw,58vh,440px);min-width:260px;touch-action:none;cursor:grab;border-radius:50%;user-select:none;-webkit-user-select:none}
+#dial:active{cursor:grabbing}
+#dial svg{display:block;width:100%}
+#left{font-size:clamp(52px,14vw,84px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+#say{min-height:1.5em;margin:0;font-size:18px}
+main .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+main button{min-height:56px;padding:0 26px;border-radius:28px;border:2px solid #fff8ec;background:none;font-size:18px;font-weight:650;cursor:pointer}
+main #go{background:#fff8ec;color:#a31f0e;min-width:130px}
+main button:disabled{opacity:.5;cursor:default}
+main :focus-visible{outline-color:#fff}
+main label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:17px}
+main input[type=checkbox]{width:26px;height:26px;accent-color:#1c1a19}
+main input[type=text]{width:180px;height:44px;border:0;border-radius:10px;padding:0 12px;background:#fff8ec;color:#1c1a19}
+main [data-sample-tool]{min-height:44px;font-size:15px;font-weight:500;padding:0 18px}
+/* THE SAMPLE: to here. */
+</style>
+</head>
+<body data-view="first">
+
+<!-- SHELL: says "sample" even if no script runs. -->
+<header id="sample-bar" data-shell><p><b>Sample, not the product</b><span id="sample-where">A design to try out.</span></p></header>
+
+<!-- THE SAMPLE: replace from here. -->
+<main>
+  <h1 id="title">Kitchen timer</h1>
+  <div id="dial" data-part="dial" role="slider" tabindex="0" aria-label="Minutes" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0">
+    <svg viewBox="-200 -200 400 400" aria-hidden="true">
+      <circle r="196" fill="#8f1c0d"/><circle r="188" fill="#fff8ec"/>
+      <g id="face"></g>
+      <circle r="92" cy="6" fill="#8f1c0d" opacity=".35"/><circle r="92" fill="#d8341f"/>
+      <rect x="-15" y="-84" width="30" height="168" rx="15" fill="#a31f0e"/><rect x="-15" y="-84" width="13" height="168" rx="6.5" fill="#ef6a55"/>
+      <path d="M0 -150 l-13 -34 h26 z" fill="#1c1a19"/>
+    </svg>
+  </div>
+  <div id="left">0:00</div>
+  <p id="say" role="status">Turn the dial to set the minutes.</p>
+  <div class="row" data-part="run">
+    <button id="go" disabled>Start</button>
+    <button id="reset" disabled>Reset</button>
+  </div>
+  <div class="row">
+    <label data-part="repeat"><input type="checkbox" id="again"> Repeat</label>
+    <label data-part="label">Name <input type="text" id="called" maxlength="24" placeholder="Pasta"></label>
+  </div>
+  <div class="row">
+    <button id="hear" data-part="chime">Hear the chime</button>
+    <button id="skip" data-sample-tool disabled>For testing: skip to 5 seconds left</button>
+  </div>
+</main>
+<!-- THE SAMPLE: to here. -->
+
+<!-- SHELL -->
+<section id="sample-info" data-shell></section>
+
+<script id="sample-shell">
+/* SHELL: draws the label, the switch and the facts from "sample-facts". Opens on the first release, so nobody takes the later version for it. */
+{
+  const facts = JSON.parse(document.getElementById('sample-facts').textContent);
+  const $ = id => document.getElementById(id);
+  const safe = text => String(text ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const list = items => '<ul>' + items.map(i => '<li>' + safe(i) + '</li>').join('') + '</ul>';
+  const inSample = {'as-designed': 'Works as designed', 'stand-in': 'Stand-in'};
+  const inRelease = {same: 'Same as here', different: 'Different', dimmed: 'Shown, not working yet', absent: 'Not there'};
+  const release = safe(facts.first_release);
+
+  const state = {draft: 'not approved yet', approved: 'approved', superseded: 'out of date'}[facts.status];
+  $('sample-bar').innerHTML = `<p><b>Sample ${safe(facts.version)}, not the product</b><span>Runs in ${safe(facts.runs_in)}. ${state[0].toUpperCase() + state.slice(1)}.</span></p>
+    <div role="group" aria-label="Which version to show"><button id="view-first">First release</button><button id="view-later">Later version</button></div>
+    <button id="sample-more">What’s real?</button>`;
+
+  $('sample-info').innerHTML = `<h2>What you’re trying</h2>
+    <p>${safe(facts.question)}</p>
+    ${facts.replaced_by ? `<p><b>Out of date.</b> Replaced by ${safe(facts.replaced_by)}.</p>` : ''}
+    <h3>Try this</h3>${list(facts.try)}
+    <h3>What’s real, and what ${release} will have</h3>
+    <table><thead><tr><th>Part</th><th>In this sample</th><th>In ${release}</th></tr></thead><tbody>${facts.parts.map(p =>
+      `<tr><td><b>${safe(p.name)}</b>${p.note ? `<small>${safe(p.note)}</small>` : ''}</td><td>${inSample[p.sample]}</td><td>${inRelease[p.first_release]}</td></tr>`).join('')}</tbody></table>
+    ${facts.pictures_only.length ? `<h3>Only in the pictures, not here</h3>${list(facts.pictures_only)}` : ''}
+    <h3>What this sample can’t tell you</h3>${list(facts.cannot_show)}
+    <h3><label for="sample-notes">Your notes</label></h3>
+    <p>What did you expect, and what happened? Notes stay in this browser until you copy and send them.</p>
+    <textarea id="sample-notes"></textarea><button class="copy" id="sample-copy">Copy my notes</button> <span id="sample-copied" role="status"></span>`;
+
+  const show = view => {
+    document.body.dataset.view = view;
+    $('view-first').setAttribute('aria-pressed', view === 'first');
+    $('view-later').setAttribute('aria-pressed', view === 'later');
+    for (const part of facts.parts) for (const el of document.querySelectorAll(`[data-part="${part.id}"]`)) {
+      const off = view === 'first' && part.first_release === 'dimmed';
+      el.style.display = view === 'first' && part.first_release === 'absent' ? 'none' : '';
+      el.inert = off;
+      el.classList.toggle('sample-dimmed', off);
+    }
+    document.dispatchEvent(new CustomEvent('sampleview', {detail: view}));
+  };
+  $('view-first').onclick = () => show('first');
+  $('view-later').onclick = () => show('later');
+  $('sample-more').onclick = () => $('sample-info').scrollIntoView();
+
+  const notes = $('sample-notes'), key = 'sample-notes: ' + facts.name;
+  try { notes.value = localStorage.getItem(key) || ''; } catch {}
+  notes.oninput = () => { try { localStorage.setItem(key, notes.value); } catch {} };
+  $('sample-copy').onclick = async () => {
+    const view = document.body.dataset.view === 'first' ? 'first release' : 'later version';
+    const text = `${facts.name}, sample ${facts.version}, showing the ${view}, screen ${innerWidth} x ${innerHeight}\n${notes.value}`;
+    try { await navigator.clipboard.writeText(text); $('sample-copied').textContent = 'Copied.'; }
+    catch { notes.focus(); notes.select(); $('sample-copied').textContent = 'Couldn’t copy. Your notes are selected, so copy them by hand.'; }
+  };
+  addEventListener('DOMContentLoaded', () => show('first'));
+}
+</script>
+
+<script>
+/* THE SAMPLE: replace from here. Throwaway code: it is never copied into the product. */
+{
+  const $ = id => document.getElementById(id);
+  const MAX = 60, TURN = 6;            // numbers to carry into the spec: 60 minutes at most, 6 degrees a minute
+  let left = 0, set = 0, end = 0, tick = 0, audio;
+
+  let face = '';
+  for (let m = 0; m < 60; m++) {
+    const big = m % 5 === 0;
+    face += `<g transform="rotate(${-m * TURN})"><line y1="-184" y2="${big ? -166 : -174}" stroke="#1c1a19" stroke-width="${big ? 4 : 2}"/>` +
+      (big ? `<text y="-118" text-anchor="middle" font-size="27" font-weight="700" fill="#1c1a19" font-family="system-ui,sans-serif">${m}</text>` : '') + '</g>';
+  }
+  $('face').innerHTML = face;
+
+  const say = text => { if ($('say').textContent !== text) $('say').textContent = text; };
+  const draw = () => {
+    const s = Math.ceil(left);
+    $('left').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    $('face').setAttribute('transform', `rotate(${left / 60 * TURN})`);
+    $('dial').setAttribute('aria-valuenow', Math.ceil(left / 60));
+    $('dial').setAttribute('aria-valuetext', $('left').textContent);
+    $('go').textContent = tick ? 'Pause' : 'Start';
+    $('go').disabled = $('reset').disabled = !left;
+    $('skip').disabled = left <= 5;
+  };
+  const stop = () => { clearInterval(tick); tick = 0; };
+  const chime = () => {
+    try {
+      audio ||= new AudioContext(); audio.resume();
+      [0, .45, .9].forEach((wait, i) => [1, 2.76].forEach((ratio, j) => {
+        const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + wait;
+        o.frequency.value = [1047, 1319, 1568][i] * ratio;
+        g.gain.setValueAtTime(j ? .05 : .2, t); g.gain.exponentialRampToValueAtTime(.0001, t + 1.1);
+        o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 1.2);
+      }));
+    } catch { say('This browser can’t play the chime.'); }
+  };
+  const begin = () => {
+    audio ||= new AudioContext(); audio.resume();   // browsers allow sound only after a tap
+    end = Date.now() + left * 1000;
+    tick = setInterval(() => {
+      left = Math.max(0, (end - Date.now()) / 1000);
+      if (!left) {
+        stop(); chime();
+        const name = document.body.dataset.view === 'later' && $('called').value.trim();
+        say(name ? name + ' is ready.' : 'Time’s up.');
+        if ($('again').checked) { left = set; begin(); }
+      }
+      draw();
+    }, 100);
+    draw();
+  };
+  const choose = minutes => {
+    left = set = Math.max(0, Math.min(MAX, minutes)) * 60;
+    say(left ? 'Ready when you are.' : 'Turn the dial to set the minutes.');
+    draw();
+  };
+
+  const dial = $('dial');
+  let from = 0, turned = 0;
+  const angle = e => { const b = dial.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180 / Math.PI; };
+  dial.onpointerdown = e => { stop(); dial.setPointerCapture(e.pointerId); from = angle(e); turned = left / 60 * TURN; draw(); };
+  dial.onpointermove = e => {
+    if (!dial.hasPointerCapture(e.pointerId)) return;
+    const now = angle(e);
+    turned = Math.max(0, Math.min(MAX * TURN, turned + ((now - from + 540) % 360) - 180));
+    from = now;
+    choose(Math.round(turned / TURN));
+  };
+  dial.onkeydown = e => {
+    const by = {ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5}[e.key];
+    if (by) { e.preventDefault(); stop(); choose(Math.round(left / 60) + by); }
+  };
+  $('go').onclick = () => { if (tick) { stop(); say('Paused.'); draw(); } else { say('Running.'); begin(); } };
+  $('reset').onclick = () => { stop(); choose(0); };
+  $('hear').onclick = chime;
+  $('skip').onclick = () => { left = 5; end = Date.now() + 5000; draw(); };
+  document.addEventListener('sampleview', e => { if (e.detail === 'first') $('again').checked = false; });
+  choose(0);
+}
+/* THE SAMPLE: to here. */
+</script>
+</body>
+</html>

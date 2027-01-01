@@ -58,6 +58,18 @@ safest charter-compliant option without pausing mid-build, and list it in one **
 - **New, or copy first:** imports, migrations and edits to bundled samples or templates create a new record or a backup copy by
   default. Existing user data is never overwritten silently.
 
+## Playable samples
+
+Full protocol: `docs/Playable-Samples.md`; `/playable-sample` makes one from `templates/playable-sample.html`.
+
+- **When:** the design question is about feel, motion, sound or flow, or the owner can't tell from a picture. Offer one with the draft
+  wireframe. One question per sample.
+- **It says what it is,** on screen and in the message that sends it: a sample and not the product, where it runs, what is a stand-in,
+  what the first release will have, and what it can't show. It opens as the first release. `scripts/sample-check.py` must print `ok`.
+- **Trying isn't approving.** The yes names the sample's number and what it covers. Update the wireframe to match before marking it
+  Approved, and build from the wireframe.
+- **The code is thrown away.** Never copy it into the product. Carry over the numbers that felt right, as acceptance criteria.
+
 ## QA triage
 
 Findings that arrive mid-work go into the project's `QA_BACKLOG.md` (from `templates/QA_BACKLOG.md`). Full protocol: `docs/QA-Triage-Protocol.md`.
@@ -136,6 +148,7 @@ The owner may authorize Claude Code to start subagents without asking, in two ca
 - `/adr` — record an architecture decision when one is made
 - `/plan` — update the project plan by day, or place a new request in it and say what it moves
 - `/backlog-review` — groom the backlog, then check that everything approved has a place and that "done" is true
+- `/playable-sample` — make a sample of a draft design that the owner can try before any product code
 - `/build-capability` — build one screen/endpoint/flow per pass, matched against its wireframe
 
 ## Agents available

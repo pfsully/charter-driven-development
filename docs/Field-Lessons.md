@@ -48,7 +48,9 @@ when an item finishes, the next approved item starts at once. The design lane ke
 ## 8. Approve with pictures: high-fidelity renders
 A text wireframe settles regions and states; a render settles look and feel. For every screen, keep an HTML/CSS source and a PNG render
 beside the wireframe, with placeholder content only, and approve against the render. Renders are cheap to iterate (headless browser
-screenshot) and stop "that's not what I meant" after build.
+screenshot) and stop "that's not what I meant" after build. When the question is feel, sound or flow, go one step further and let the
+owner use it: [Playable Samples](Playable-Samples.md). One lesson from doing so: a good sample is easily taken for the product, and its
+extras for promises, so it has to say what it is and what the first release will have.
 
 ## 9. Decision cards and a decision log
 Put each owner decision as one question with 2–4 options and one recommendation. Record every answer the same day, in a dated log line:

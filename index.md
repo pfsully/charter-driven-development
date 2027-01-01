@@ -221,6 +221,13 @@ Enterprise Architecture & Governance is the one asymmetry: it convenes the other
   </div>
 </div>
 
+## Try it before it's built
+
+Some design questions can't be answered by looking: does the dial turn easily, does the sound come at the right moment, is the third step one too many? For those, a small playable sample comes before any product code. It says what is real, what is a stand-in, and what the first release will have.
+
+[Play the example: a kitchen timer](templates/playable-sample.html){: .btn }
+[How playable samples work](playable-samples.html){: .btn }
+
 ## Two releases, two bars
 
 A build for people who agreed to test isn't held to the same bar as a release to people who didn't. Neither ships with a critical problem.
@@ -253,6 +260,7 @@ Lite and Full aren't two products — they're the same eight-function spine at t
 | Squads | None — one undivided capability list | Simulated squads, each with its own gap log |
 | Phase sequencing | Ad hoc | MVP-style phases with explicit scope and a demo script |
 | Wireframes | Optional, lightweight | Mandatory before a screen is built |
+| Playable samples | Optional, from the starter file | Offered when the question is feel, motion, sound or flow |
 | Subagents | None, or just `spec-reviewer` | `spec-reviewer`, `privacy-auditor`, `architecture-reviewer` |
 
 Moving from Lite to Full is a sequence of small, named additions — never a rewrite.
@@ -267,6 +275,7 @@ CDD's Definition of Done and standards files map to real control frameworks — 
 
 - [Quick Start](quickstart.html) — the four steps to kick off a new build
 - [Full framework document (README)](https://github.com/pfsully/charter-driven-development#readme) — Executive Summary, adoption tiers, folder structure, and all five parts
+- [Playable Samples](playable-samples.html) — trying a design before it is built, with an example you can play
 - [Release Testing](release-testing.html) — what a UAT build and a production release each have to pass
 - [Regulatory Assessment](https://github.com/pfsully/charter-driven-development/blob/main/docs/Regulatory-Assessment.md)
 - [Cross-Model Verification](https://github.com/pfsully/charter-driven-development/blob/main/docs/Cross-Model-Verification.md)
